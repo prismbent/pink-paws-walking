@@ -30,7 +30,7 @@ function Index() {
       {/* Above the fold — intentionally minimal */}
       <section className="flex min-h-[calc(100svh-5rem)] flex-col items-center justify-center px-6 pb-10 text-center">
         <div className="animate-rise flex flex-col items-center">
-          <DogMark className="animate-wiggle size-40 text-primary md:size-56" />
+          <DogMark draw className="animate-wiggle size-40 text-primary md:size-56" />
           <h1 className="wordmark mt-5 text-7xl md:text-9xl">{business.name}</h1>
           <p className="mt-4 text-lg text-muted-foreground md:text-xl">{business.tagline}</p>
           <p className="eyebrow mt-2">{business.values.join("  ·  ")}</p>
