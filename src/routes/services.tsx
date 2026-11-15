@@ -1,16 +1,17 @@
-import { createFileRoute, Link } from "@tanstack/react-router";
-import { Check } from "lucide-react";
-import { Button } from "@/components/ui/button";
+import { createFileRoute } from "@tanstack/react-router";
 import { CtaBand } from "@/components/site/cta-band";
-import { services } from "@/lib/business";
+import { business, services } from "@/lib/business";
 
 export const Route = createFileRoute("/services")({
   head: () => ({
     meta: [
-      { title: "Services & Prices — Petal & Paws Dog Walking" },
-      { name: "description", content: "Quick strolls, park adventures, pack walks and puppy visits. Simple, honest pricing." },
-      { property: "og:title", content: "Services & Prices — Petal & Paws" },
-      { property: "og:description", content: "Dog walks from $22. Compare our walks and puppy visits." },
+      { title: "Services & Prices — Dog Nerds" },
+      {
+        name: "description",
+        content: "Individual walks from $32, pack walks, weekend hikes, pet visits and overnight sitting. First service free.",
+      },
+      { property: "og:title", content: "Services & Prices — Dog Nerds" },
+      { property: "og:description", content: "Walks, hikes, pet visits and overnight sitting. First service free." },
       { property: "og:type", content: "website" },
       { name: "twitter:card", content: "summary_large_image" },
     ],
@@ -21,56 +22,35 @@ export const Route = createFileRoute("/services")({
 function ServicesPage() {
   return (
     <>
-      <section className="bg-gradient-blush">
-        <div className="mx-auto max-w-6xl px-5 pb-12 pt-16 text-center md:pt-24">
-          <p className="eyebrow">Services & prices</p>
-          <h1 className="text-balance-tight mx-auto mt-5 max-w-3xl text-5xl font-semibold md:text-6xl">
-            Simple pricing, endless tail wags.
-          </h1>
-          <p className="mx-auto mt-5 max-w-xl text-lg text-muted-foreground">
-            Every walk includes a photo update. Weekly plans save 10%.
-          </p>
-        </div>
+      <section className="mx-auto max-w-4xl px-6 pb-8 pt-16 md:pt-24">
+        <p className="eyebrow">Services & prices</p>
+        <h1 className="wordmark mt-4 text-6xl md:text-8xl">Services</h1>
+        <p className="mt-6 inline-block rounded-full bg-secondary px-4 py-1.5 text-sm font-semibold">
+          {business.offer}
+        </p>
       </section>
 
-      <section className="mx-auto max-w-6xl px-5 py-12">
-        <div className="grid gap-6 md:grid-cols-2 lg:grid-cols-4">
-          {services.map((s) => (
-            <article
-              key={s.name}
-              className={
-                s.featured
-                  ? "relative flex flex-col rounded-3xl bg-gradient-brand p-7 text-primary-foreground shadow-brand"
-                  : "flex flex-col rounded-3xl border border-border bg-card p-7"
-              }
-            >
-              {s.featured && (
-                <span className="absolute -top-3 left-7 rounded-full bg-plum px-3 py-1 text-xs font-semibold text-plum-foreground">
-                  Most loved
-                </span>
+      <section className="mx-auto max-w-4xl px-6 py-8">
+        {services.map((s) => (
+          <article key={s.slug} className="grid gap-6 border-t border-border py-10 md:grid-cols-[1fr_auto] md:gap-12">
+            <div>
+              <h2 className="text-2xl font-semibold md:text-3xl">{s.name}</h2>
+              {s.note && <p className="mt-1 text-sm font-semibold text-primary-deep">{s.note}</p>}
+              <p className="mt-3 max-w-xl text-muted-foreground">{s.description}</p>
+            </div>
+            <div className="space-y-2 md:min-w-48 md:text-right">
+              {s.options.map((o) => (
+                <p key={o.label} className="flex items-baseline justify-between gap-4 md:justify-end">
+                  <span className="text-sm text-muted-foreground">{o.label}</span>
+                  <span className="font-display text-3xl tabular-nums">${o.price}</span>
+                </p>
+              ))}
+              {s.extraDog !== undefined && (
+                <p className="text-sm text-muted-foreground">Each additional dog: ${s.extraDog}</p>
               )}
-              <p className={s.featured ? "text-sm font-semibold opacity-85" : "text-sm font-semibold text-muted-foreground"}>
-                {s.duration}
-              </p>
-              <h2 className="mt-1 text-2xl font-semibold">{s.name}</h2>
-              <p className="mt-4">
-                <span className="font-display text-5xl font-semibold">${s.price}</span>
-                <span className="ml-1 text-sm opacity-75">{s.unit}</span>
-              </p>
-              <p className={s.featured ? "mt-4 text-sm opacity-90" : "mt-4 text-sm text-muted-foreground"}>{s.description}</p>
-              <ul className="mt-6 flex-1 space-y-2 text-sm">
-                {s.perks.map((p) => (
-                  <li key={p} className="flex items-center gap-2">
-                    <Check className={s.featured ? "size-4" : "size-4 text-primary"} /> {p}
-                  </li>
-                ))}
-              </ul>
-              <Button asChild variant={s.featured ? "soft" : "hero"} size="lg" className="mt-8 w-full">
-                <Link to="/contact">Book {s.name}</Link>
-              </Button>
-            </article>
-          ))}
-        </div>
+            </div>
+          </article>
+        ))}
       </section>
 
       <CtaBand />

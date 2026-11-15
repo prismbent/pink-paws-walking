@@ -1,49 +1,42 @@
 import { Link } from "@tanstack/react-router";
-import { PawPrint } from "lucide-react";
 import { Button } from "@/components/ui/button";
 import { business } from "@/lib/business";
+import { DogMark } from "./dog-mark";
 
 const links = [
-  { to: "/", label: "Home" },
-  { to: "/services", label: "Services & Prices" },
+  { to: "/services", label: "Services" },
   { to: "/about", label: "About" },
   { to: "/contact", label: "Contact" },
 ] as const;
 
 export function SiteHeader() {
   return (
-    <header className="sticky top-0 z-40 border-b border-border/60 bg-background/80 backdrop-blur-md">
-      <div className="mx-auto flex h-18 max-w-6xl items-center justify-between gap-4 px-5 py-3">
-        <Link to="/" className="flex items-center gap-2">
-          <span className="grid size-10 place-items-center rounded-full bg-gradient-brand text-primary-foreground shadow-brand">
-            <PawPrint className="size-5" />
-          </span>
-          <span className="font-display text-xl font-semibold">{business.name}</span>
+    <header className="sticky top-0 z-40 bg-background/90 backdrop-blur">
+      <div className="mx-auto flex max-w-6xl items-center justify-between gap-6 px-6 py-5">
+        <Link to="/" className="flex items-center gap-2" aria-label={`${business.name} home`}>
+          <DogMark className="size-7" />
+          <span className="wordmark text-xl">{business.name}</span>
         </Link>
-        <nav className="hidden items-center gap-1 md:flex">
-          {links.map((l) => (
-            <Link
-              key={l.to}
-              to={l.to}
-              activeOptions={{ exact: true }}
-              className="rounded-full px-4 py-2 text-sm font-medium text-muted-foreground transition-colors hover:text-foreground data-[status=active]:bg-secondary data-[status=active]:text-secondary-foreground"
-            >
-              {l.label}
-            </Link>
-          ))}
-        </nav>
-        <Button asChild variant="hero" size="lg">
-          <Link to="/contact">Book a walk</Link>
-        </Button>
+        <div className="flex items-center gap-1 sm:gap-6">
+          <nav className="hidden items-center gap-6 sm:flex">
+            {links.map((l) => (
+              <Link
+                key={l.to}
+                to={l.to}
+                className="text-sm text-muted-foreground transition-colors hover:text-foreground data-[status=active]:text-foreground"
+              >
+                {l.label}
+              </Link>
+            ))}
+          </nav>
+          <Button asChild variant="ink" size="sm" className="h-9 px-4">
+            <a href={business.bookHref}>Book now</a>
+          </Button>
+        </div>
       </div>
-      <nav className="flex gap-1 overflow-x-auto px-4 pb-3 md:hidden">
+      <nav className="flex justify-center gap-6 pb-3 text-sm sm:hidden">
         {links.map((l) => (
-          <Link
-            key={l.to}
-            to={l.to}
-            activeOptions={{ exact: true }}
-            className="whitespace-nowrap rounded-full px-3 py-1.5 text-sm font-medium text-muted-foreground data-[status=active]:bg-secondary data-[status=active]:text-secondary-foreground"
-          >
+          <Link key={l.to} to={l.to} className="text-muted-foreground data-[status=active]:text-foreground">
             {l.label}
           </Link>
         ))}

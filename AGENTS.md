@@ -30,5 +30,6 @@ use the editor.
 <!-- LOVABLE:END -->
 
 ## Project rules
-- Business details (name, contact, services, prices) live in `src/lib/business.ts`; pages read from it so edits happen in one place.
+- Business details (name, contact, services, prices) live in `src/lib/business.ts`; pages read from it so edits happen in one place. `src/test/business.test.ts` guards the prices.
+- Client dog photos are CDN assets (`src/assets/dogs/*.asset.json`) listed in `src/lib/dogs.ts`; the logo is the inline `DogMark` SVG so it can take the brand color.
 - Shared header/footer are rendered in `src/routes/__root.tsx` around `<Outlet />`; each section is its own route file.
