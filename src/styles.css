@@ -193,7 +193,7 @@
   stroke-dashoffset: 1;
   animation:
     dog-trace 1.9s cubic-bezier(0.45, 0.05, 0.35, 1) 0.2s forwards,
-    dog-ink 0.6s ease-out 1.9s forwards;
+    dog-ink 0.2s ease-out 1.8s forwards;
 }
 
 @keyframes dog-trace {
