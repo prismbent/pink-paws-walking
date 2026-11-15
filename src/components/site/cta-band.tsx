@@ -1,22 +1,18 @@
-import { Link } from "@tanstack/react-router";
 import { Button } from "@/components/ui/button";
+import { business } from "@/lib/business";
 
 export function CtaBand() {
   return (
-    <section className="px-5 py-20">
-      <div className="relative mx-auto max-w-5xl overflow-hidden rounded-[2.5rem] bg-gradient-brand px-8 py-16 text-center text-primary-foreground shadow-brand md:px-16">
-        <span aria-hidden className="pointer-events-none absolute -left-6 -top-6 text-9xl opacity-15">🐾</span>
-        <span aria-hidden className="pointer-events-none absolute -bottom-8 -right-4 text-9xl opacity-15">🐾</span>
-        <h2 className="text-balance-tight mx-auto max-w-2xl text-4xl font-semibold md:text-5xl">
-          Your first walk is on us.
-        </h2>
-        <p className="mx-auto mt-4 max-w-lg text-lg opacity-90">
-          Book a free meet & greet and we'll take your pup on a complimentary 30-minute stroll.
-        </p>
-        <Button asChild variant="soft" size="xl" className="mt-8">
-          <Link to="/contact">Book a meet & greet</Link>
-        </Button>
-      </div>
+    <section className="mx-auto max-w-6xl px-6 py-24 text-center md:py-32">
+      <h2 className="wordmark text-5xl md:text-7xl">
+        Ready to <span className="text-primary">unleash?</span>
+      </h2>
+      <p className="mx-auto mt-5 max-w-md text-muted-foreground">
+        Lock in your dog's next powerhouse walk in seconds.
+      </p>
+      <Button asChild variant="hero" size="xl" className="mt-8">
+        <a href={business.bookHref}>Book now</a>
+      </Button>
     </section>
   );
 }
