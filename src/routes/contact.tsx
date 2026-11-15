@@ -22,7 +22,7 @@ export const Route = createFileRoute("/contact")({
 });
 
 function ContactPage() {
-  const [form, setForm] = useState({ name: "", dog: "", service: services[0].name, message: "" });
+  const [form, setForm] = useState({ name: "", dog: "", service: services[0]?.name ?? "", message: "" });
 
   function handleSubmit(e: FormEvent) {
     e.preventDefault();
