@@ -1,6 +1,7 @@
 import { createFileRoute } from "@tanstack/react-router";
 import { Button } from "@/components/ui/button";
 import { DogMark } from "@/components/site/dog-mark";
+import { OfferBadge } from "@/components/site/offer-badge";
 import { business } from "@/lib/business";
 
 export const Route = createFileRoute("/contact")({
@@ -39,7 +40,7 @@ function ContactPage() {
           <a href={business.smsHref}>Send a text</a>
         </Button>
       </div>
-      <p className="mt-6 text-base font-bold">{business.offer}</p>
+      <OfferBadge className="mt-8" />
     </section>
   );
 }

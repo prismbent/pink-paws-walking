@@ -1,6 +1,7 @@
 import { createFileRoute, Link } from "@tanstack/react-router";
 import { ArrowRight } from "lucide-react";
 import { CtaBand } from "@/components/site/cta-band";
+import { OfferBadge } from "@/components/site/offer-badge";
 import { business, services } from "@/lib/business";
 
 export const Route = createFileRoute("/services")({
@@ -26,9 +27,7 @@ function ServicesPage() {
       <section className="mx-auto max-w-4xl px-6 pb-8 pt-16 md:pt-24">
         <p className="eyebrow">Services & prices</p>
         <h1 className="wordmark mt-4 text-6xl md:text-8xl">Services</h1>
-        <p className="mt-6 inline-block rounded-full bg-secondary px-4 py-1.5 text-sm font-bold">
-          {business.offer}
-        </p>
+        <OfferBadge className="mt-6" />
       </section>
 
       <section className="mx-auto max-w-4xl px-6 py-8">

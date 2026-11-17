@@ -2,6 +2,7 @@ import { createFileRoute, Link } from "@tanstack/react-router";
 import { ArrowRight } from "lucide-react";
 import { Button } from "@/components/ui/button";
 import { CtaBand } from "@/components/site/cta-band";
+import { OfferBadge } from "@/components/site/offer-badge";
 import { business, services } from "@/lib/business";
 import { dogs } from "@/lib/dogs";
 import scout from "@/assets/dogs/scout-cutout.png.asset.json";
@@ -53,7 +54,7 @@ function Index() {
               <Link to="/services">Services</Link>
             </Button>
           </div>
-          <p className="mt-4 text-base font-bold">{business.offer}</p>
+          <OfferBadge className="mt-5" />
         </div>
       </section>
 

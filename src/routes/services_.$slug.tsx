@@ -2,6 +2,7 @@ import { createFileRoute, Link, notFound } from "@tanstack/react-router";
 import { ArrowLeft, Check } from "lucide-react";
 import { Button } from "@/components/ui/button";
 import { CtaBand } from "@/components/site/cta-band";
+import { OfferBadge } from "@/components/site/offer-badge";
 import { bookHrefFor, business, services } from "@/lib/business";
 import { dogs } from "@/lib/dogs";
 
@@ -91,7 +92,7 @@ function ServiceDetailPage() {
             <Button asChild variant="ink" size="xl">
               <a href={bookHref}>Book now</a>
             </Button>
-            <p className="font-bold">{business.offer}</p>
+            <OfferBadge />
           </div>
           <p className="mt-6 text-sm text-muted-foreground">
             {business.serviceArea}. Questions? Call or text{" "}
