@@ -15,7 +15,7 @@ function Spark({ className }: { className?: string }) {
     const el = ref.current;
     if (!el) return;
     if (window.matchMedia("(prefers-reduced-motion: reduce)").matches) return;
-    const t0 = 1120, t1 = t0 + 80, t2 = t1 + 230, t3 = t2 + holdMs, t4 = t3 + spinMs * 0.4;
+    const t0 = 1120, t1 = t0 + 80, t2 = t1 + 230, t3 = t2 + holdMs;
     const t5 = Math.min(t3 + spinMs, CYCLE - 1);
     const o = (t: number) => Math.min(t / CYCLE, 0.9999);
     const anim = el.animate(
@@ -24,8 +24,7 @@ function Spark({ className }: { className?: string }) {
         { offset: o(t0), transform: "scale(0) rotate(0deg)", opacity: 0, easing: "cubic-bezier(0.2,0.8,0.4,1)" },
         { offset: o(t1), transform: "scale(0.4) rotate(45deg)", opacity: 1, easing: "cubic-bezier(0.3,1.6,0.6,1)" },
         { offset: o(t2), transform: `scale(${size}) rotate(90deg)`, opacity: 1 },
-        { offset: o(t3), transform: `scale(${size}) rotate(90deg)`, opacity: 1, easing: "cubic-bezier(0.55,0,1,0.45)" },
-        { offset: o(t4), transform: `scale(${size * 0.67}) rotate(240deg)`, opacity: 1, easing: "cubic-bezier(0.6,0,1,0.4)" },
+        { offset: o(t3), transform: `scale(${size}) rotate(90deg)`, opacity: 1, easing: "cubic-bezier(0.45,0,0.2,1)" },
         { offset: o(t5), transform: "scale(0) rotate(360deg)", opacity: 0 },
         { offset: 1, transform: "scale(0) rotate(360deg)", opacity: 0 },
       ],
