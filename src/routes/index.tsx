@@ -31,8 +31,8 @@ function Index() {
     <>
       {import.meta.env.DEV && <SparkTuner />}
       {/* Above the fold — giant name with Scout stepping in front of it */}
-      <section className="relative isolate flex min-h-[calc(100svh-5rem)] flex-col overflow-hidden bg-primary text-primary-foreground">
-        <h1 className="wordmark animate-rise relative z-0 px-5 pt-6 text-[27vw] leading-[0.8] md:px-8 md:text-[23vw]">
+      <section className="relative isolate flex min-h-[calc(100svh-7rem)] flex-col md:min-h-[calc(100svh-5rem)] overflow-hidden bg-primary text-primary-foreground">
+        <h1 className="wordmark animate-rise relative z-0 px-5 pt-6 text-[27vw] leading-[0.8] md:px-8 md:text-[min(23vw,30svh)]">
           Dog
           <br />
           Nerds
@@ -41,14 +41,14 @@ function Index() {
         <img
           src={scout.url}
           alt="Scout, one of the Dog Nerds family"
-          className="animate-rise pointer-events-none relative z-10 -mt-[5vw] ml-auto mr-[2vw] h-[48svh] w-auto max-w-none object-contain drop-shadow-2xl md:absolute md:bottom-0 md:left-[47%] md:mt-0 md:mr-0 md:h-[94%]"
+          className="animate-rise pointer-events-none relative z-10 -mt-[18vw] ml-auto mr-[2vw] h-[34svh] w-auto max-w-none object-contain drop-shadow-2xl md:absolute md:bottom-0 md:left-[47%] md:mt-0 md:mr-0 md:h-[94%]"
           style={{ animationDelay: "0.15s" }}
         />
 
-        <div className="relative z-20 mt-auto max-w-sm px-5 pb-10 pt-6 md:px-10 md:pt-0">
-          <p className="text-lg font-medium md:text-xl">{business.tagline}</p>
+        <div className="relative z-20 mt-auto max-w-sm px-5 pb-6 pt-2 md:px-10 md:pb-10 md:pt-0">
+          <p className="text-base font-medium md:text-xl">{business.tagline}</p>
           <p className="eyebrow mt-2 text-primary-foreground/60">{business.values.join("  ·  ")}</p>
-          <div className="mt-6 flex flex-wrap gap-3">
+          <div className="mt-4 flex flex-wrap gap-3 md:mt-6">
             <Button asChild variant="ink" size="xl">
               <a href={business.bookHref}>Book now</a>
             </Button>
@@ -56,7 +56,7 @@ function Index() {
               <Link to="/services">Services</Link>
             </Button>
           </div>
-          <OfferBadge className="mt-5" />
+          <OfferBadge className="mt-4 md:mt-5" />
         </div>
       </section>
 

@@ -1,3 +1,5 @@
 - [x] Sparkle controls panel
 - [x] Smaller offer badge
 - [x] No gap between sheen end and sparkle spin
+- [x] Mobile: dog higher, buttons + badge above fold
+- [x] Desktop: buttons + badge above fold at common sizes
