@@ -1,0 +1,3 @@
+- [x] Sparkle controls panel
+- [x] Smaller offer badge
+- [x] No gap between sheen end and sparkle spin

@@ -3,6 +3,7 @@ import { ArrowRight } from "lucide-react";
 import { Button } from "@/components/ui/button";
 import { CtaBand } from "@/components/site/cta-band";
 import { OfferBadge } from "@/components/site/offer-badge";
+import { SparkTuner } from "@/components/site/spark-tuner";
 import { business, services } from "@/lib/business";
 import { dogs } from "@/lib/dogs";
 import scout from "@/assets/dogs/scout-cutout.png.asset.json";
@@ -28,6 +29,7 @@ export const Route = createFileRoute("/")({
 function Index() {
   return (
     <>
+      {import.meta.env.DEV && <SparkTuner />}
       {/* Above the fold — giant name with Scout stepping in front of it */}
       <section className="relative isolate flex min-h-[calc(100svh-5rem)] flex-col overflow-hidden bg-primary text-primary-foreground">
         <h1 className="wordmark animate-rise relative z-0 px-5 pt-6 text-[27vw] leading-[0.8] md:px-8 md:text-[23vw]">
