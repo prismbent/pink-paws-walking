@@ -2,7 +2,7 @@ import { useSyncExternalStore } from "react";
 
 /** Live-tunable sparkle settings for the "First Service Free!" badge. */
 export type SparkSettings = { size: number; spinMs: number; holdMs: number };
-export const SPARK_DEFAULTS: SparkSettings = { size: 1.8, spinMs: 300, holdMs: 0 };
+export const SPARK_DEFAULTS: SparkSettings = { size: 1.8, spinMs: 760, holdMs: 0 };
 
 let state = SPARK_DEFAULTS;
 const subs = new Set<() => void>();
