@@ -77,13 +77,15 @@ function Index() {
         <div className="mx-auto max-w-6xl px-6">
           <h2 className="text-3xl font-semibold md:text-4xl">The Dog Nerds family</h2>
         </div>
-        <div className="mt-8 flex gap-4 overflow-x-auto px-6 pb-4 [scrollbar-width:none] md:mx-auto md:max-w-6xl">
-          {dogs.slice(0, 8).map((d) => (
-            <figure key={d.name} className="w-44 shrink-0 md:w-52">
-              <img src={d.src} alt={d.name} loading="lazy" className="aspect-[3/4] w-full rounded-xl object-cover" />
-              <figcaption className="mt-2 text-sm text-muted-foreground">{d.name}</figcaption>
-            </figure>
-          ))}
+        <div className="mt-8 overflow-hidden pb-4">
+          <div className="animate-marquee flex w-max gap-4 px-6">
+            {[...dogs, ...dogs].map((d, i) => (
+              <figure key={`${d.name}-${i}`} className="w-44 shrink-0 md:w-52" aria-hidden={i >= dogs.length}>
+                <img src={d.src} alt={d.name} loading="lazy" className="aspect-[3/4] w-full rounded-xl object-cover" />
+                <figcaption className="mt-2 text-sm font-bold uppercase tracking-wide">{d.name}</figcaption>
+              </figure>
+            ))}
+          </div>
         </div>
       </section>
 
