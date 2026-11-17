@@ -2,9 +2,9 @@ import { createFileRoute, Link } from "@tanstack/react-router";
 import { ArrowRight } from "lucide-react";
 import { Button } from "@/components/ui/button";
 import { CtaBand } from "@/components/site/cta-band";
-import { DogMark } from "@/components/site/dog-mark";
 import { business, services } from "@/lib/business";
 import { dogs } from "@/lib/dogs";
+import scout from "@/assets/dogs/scout-cutout.png.asset.json";
 
 export const Route = createFileRoute("/")({
   head: () => ({
@@ -27,14 +27,25 @@ export const Route = createFileRoute("/")({
 function Index() {
   return (
     <>
-      {/* Above the fold — intentionally minimal */}
-      <section className="flex min-h-[calc(100svh-5rem)] flex-col items-center justify-center bg-primary px-6 pb-10 text-center text-primary-foreground">
-        <div className="animate-rise flex flex-col items-center">
-          <DogMark draw className="animate-wiggle size-40 md:size-56" />
-          <h1 className="wordmark mt-5 text-7xl md:text-9xl">{business.name}</h1>
-          <p className="mt-4 text-lg text-primary-foreground/70 md:text-xl">{business.tagline}</p>
+      {/* Above the fold — giant name with Scout stepping in front of it */}
+      <section className="relative isolate flex min-h-[calc(100svh-5rem)] flex-col overflow-hidden bg-primary text-primary-foreground">
+        <h1 className="wordmark animate-rise relative z-0 px-5 pt-6 text-[27vw] leading-[0.8] md:px-8 md:text-[23vw]">
+          Dog
+          <br />
+          Nerds
+        </h1>
+
+        <img
+          src={scout.url}
+          alt="Scout, one of the Dog Nerds family"
+          className="animate-rise pointer-events-none relative z-10 -mt-[5vw] ml-auto mr-[2vw] h-[48svh] w-auto max-w-none object-contain drop-shadow-2xl md:absolute md:bottom-0 md:left-[47%] md:mt-0 md:mr-0 md:h-[94%]"
+          style={{ animationDelay: "0.15s" }}
+        />
+
+        <div className="relative z-20 mt-auto max-w-sm px-5 pb-10 pt-6 md:px-10 md:pt-0">
+          <p className="text-lg font-medium md:text-xl">{business.tagline}</p>
           <p className="eyebrow mt-2 text-primary-foreground/60">{business.values.join("  ·  ")}</p>
-          <div className="mt-7 flex flex-wrap justify-center gap-3">
+          <div className="mt-6 flex flex-wrap gap-3">
             <Button asChild variant="ink" size="xl">
               <a href={business.bookHref}>Book now</a>
             </Button>
@@ -42,7 +53,7 @@ function Index() {
               <Link to="/services">Services</Link>
             </Button>
           </div>
-          <p className="mt-6 text-sm font-medium">{business.offer}</p>
+          <p className="mt-4 text-base font-bold">{business.offer}</p>
         </div>
       </section>
 
@@ -64,9 +75,18 @@ function Index() {
                   {s.note ? ` · ${s.note}` : ""}
                 </p>
               </div>
-              <p className="font-display text-2xl tabular-nums">
-                {s.options.map((o) => `$${o.price}`).join(" / ")}
-              </p>
+              <div className="shrink-0 text-right">
+                <p className="font-display text-2xl tabular-nums">
+                  {s.options.map((o) => `$${o.price}`).join(" / ")}
+                </p>
+                <Link
+                  to="/services/$slug"
+                  params={{ slug: s.slug }}
+                  className="mt-1 inline-flex items-center gap-1 text-sm font-semibold text-primary-deep hover:underline"
+                >
+                  More details <ArrowRight className="size-3.5" />
+                </Link>
+              </div>
             </li>
           ))}
         </ul>

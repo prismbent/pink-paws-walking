@@ -39,7 +39,7 @@ function ContactPage() {
           <a href={business.smsHref}>Send a text</a>
         </Button>
       </div>
-      <p className="mt-6 text-sm font-medium">{business.offer}</p>
+      <p className="mt-6 text-base font-bold">{business.offer}</p>
     </section>
   );
 }

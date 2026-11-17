@@ -1,5 +1,5 @@
 import { describe, expect, it } from "vitest";
-import { business, services, startingPrice } from "@/lib/business";
+import { bookHrefFor, business, services, startingPrice } from "@/lib/business";
 
 const byName = (name: string) => services.find((s) => s.name === name);
 
@@ -38,5 +38,17 @@ describe("Dog Nerds prices", () => {
 
   it("bookings go to the Dog Nerds email", () => {
     expect(business.bookHref.startsWith("mailto:nerds4dogs@gmail.com")).toBe(true);
+  });
+});
+
+describe("Service booking", () => {
+  it("each service's Book now emails Dog Nerds with the service name in the subject", () => {
+    const href = bookHrefFor(byName("Hiking")!);
+    expect(href.startsWith("mailto:nerds4dogs@gmail.com?subject=")).toBe(true);
+    expect(decodeURIComponent(href.split("subject=")[1]!)).toBe("Booking request: Hiking");
+  });
+
+  it("the offer reads First Service Free!", () => {
+    expect(business.offer).toBe("First Service Free!");
   });
 });

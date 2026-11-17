@@ -33,3 +33,4 @@ use the editor.
 - Business details (name, contact, services, prices) live in `src/lib/business.ts`; pages read from it so edits happen in one place. `src/test/business.test.ts` guards the prices.
 - Client dog photos are CDN assets (`src/assets/dogs/*.asset.json`) listed in `src/lib/dogs.ts`; the logo is the inline `DogMark` SVG so it can take the brand color.
 - Shared header/footer are rendered in `src/routes/__root.tsx` around `<Outlet />`; each section is its own route file.
+- Each service has a detail page at `/services/$slug` (`src/routes/services_.$slug.tsx`, un-nested so it is its own page, not a child of the services list); its content comes from the service entry in `business.ts`.

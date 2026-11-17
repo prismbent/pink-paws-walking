@@ -7,7 +7,8 @@ export const business = {
   smsHref: "sms:+17818014847",
   email: "nerds4dogs@gmail.com",
   bookHref: "mailto:nerds4dogs@gmail.com?subject=Booking%20request",
-  offer: "First service free!",
+  offer: "First Service Free!",
+  serviceArea: "Proudly serving Santa Monica and surrounding areas",
 };
 
 export type ServiceOption = { price: number; label: string };
@@ -20,6 +21,8 @@ export type Service = {
   /** Price for each additional dog, when offered. */
   extraDog?: number;
   note?: string;
+  /** What the service includes, restated from the owner's own descriptions. */
+  highlights: string[];
 };
 
 export const services: Service[] = [
@@ -33,6 +36,7 @@ export const services: Service[] = [
       { price: 45, label: "60 minutes" },
     ],
     extraDog: 15,
+    highlights: ["One-on-one time, just your dog", "Goes at your dog's pace, great for dogs who need extra attention or a slower walk", "Safe, fun and enriching every time"],
   },
   {
     slug: "pack-walks",
@@ -40,6 +44,7 @@ export const services: Service[] = [
     description: "For dogs that want to socialize with other pups while getting their steps in!",
     options: [{ price: 40, label: "60 minute group walk" }],
     extraDog: 10,
+    highlights: ["A group walk with other pups", "Social time and exercise in one outing", "A full 60 minutes"],
   },
   {
     slug: "hiking",
@@ -48,6 +53,7 @@ export const services: Service[] = [
     options: [{ price: 65, label: "60 minute hike" }],
     extraDog: 15,
     note: "Weekends only",
+    highlights: ["A full 60 minute hike", "Great for high-energy, adventurous dogs", "Weekends only"],
   },
   {
     slug: "pet-visits",
@@ -55,6 +61,7 @@ export const services: Service[] = [
     description:
       "For pets that need to stay in the comfort of their own home. We will feed, give fresh water, clean litter boxes, administer medication and anything else your furry friend needs!",
     options: [{ price: 32, label: "30 minute visit" }],
+    highlights: ["Your pet stays in the comfort of their own home", "Feeding and fresh water", "Litter boxes cleaned", "Medication given", "Anything else your furry friend needs"],
   },
   {
     slug: "overnight-sitting",
@@ -64,8 +71,14 @@ export const services: Service[] = [
     options: [{ price: 100, label: "per night" }],
     extraDog: 20,
     note: "Additional walks charged separately",
+    highlights: ["Potty breaks in the morning and before bed", "Feeding and fresh water", "Any medications given", "Lots of love and attention", "Additional walks charged separately"],
   },
 ];
 
 /** Lowest price across all services, for "from $X" copy. */
 export const startingPrice = Math.min(...services.flatMap((s) => s.options.map((o) => o.price)));
+
+/** Email link that pre-fills the subject with the chosen service. */
+export function bookHrefFor(service: Pick<Service, "name">) {
+  return `mailto:${business.email}?subject=${encodeURIComponent(`Booking request: ${service.name}`)}`;
+}
