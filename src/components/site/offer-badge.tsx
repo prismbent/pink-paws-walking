@@ -5,6 +5,7 @@ import { cn } from "@/lib/utils";
 
 const CYCLE = 4200; // matches .offer-sheen in styles.css
 const START = 1000;
+// t0 below = moment the sheen band fully leaves the badge (see .offer-sheen easing).
 
 function Spark({ className }: { className?: string }) {
   const ref = useRef<SVGSVGElement>(null);
@@ -14,7 +15,7 @@ function Spark({ className }: { className?: string }) {
     const el = ref.current;
     if (!el) return;
     if (window.matchMedia("(prefers-reduced-motion: reduce)").matches) return;
-    const t0 = 1560, t1 = t0 + 120, t2 = t1 + 230, t3 = t2 + holdMs, t4 = t3 + spinMs * 0.4;
+    const t0 = 1335, t1 = t0 + 120, t2 = t1 + 230, t3 = t2 + holdMs, t4 = t3 + spinMs * 0.4;
     const t5 = Math.min(t3 + spinMs, CYCLE - 1);
     const o = (t: number) => Math.min(t / CYCLE, 0.9999);
     const anim = el.animate(
