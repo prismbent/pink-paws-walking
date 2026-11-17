@@ -10,6 +10,7 @@
 
 @theme inline {
   --font-display: "Fraunces", ui-serif, Georgia, serif;
+  --font-gothic: "Pirata One", "Old English Text MT", serif;
   --font-sans: "Figtree", ui-sans-serif, system-ui, sans-serif;
 
   --radius-sm: calc(var(--radius) - 4px);
