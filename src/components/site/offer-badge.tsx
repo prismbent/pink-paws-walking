@@ -29,10 +29,12 @@ function Spark({ className }: { className?: string }) {
         { offset: o(t5), transform: "scale(0) rotate(360deg)", opacity: 0 },
         { offset: 1, transform: "scale(0) rotate(360deg)", opacity: 0 },
       ],
-      { duration: CYCLE, iterations: Infinity },
+      { duration: CYCLE, iterations: Infinity, delay: START },
     );
-    // Stay in sync with the sheen, which starts 1s after page load.
-    anim.currentTime = (document.timeline.currentTime as number) - START;
+    // Lock to the badge's sheen animation so the sparkle always follows it.
+    const badge = el.parentElement?.querySelector(".offer-sheen");
+    const sheen = badge?.getAnimations({ subtree: true }).find((a) => (a as CSSAnimation).animationName === "offer-sheen");
+    if (sheen?.currentTime != null) anim.currentTime = Number(sheen.currentTime);
     return () => anim.cancel();
   }, [size, spinMs, holdMs]);
 
