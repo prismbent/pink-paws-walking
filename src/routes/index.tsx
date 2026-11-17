@@ -33,9 +33,9 @@ function Index() {
           <DogMark draw className="animate-wiggle size-40 md:size-56" />
           <h1 className="wordmark mt-5 text-7xl md:text-9xl">{business.name}</h1>
           <p className="mt-4 text-lg text-primary-foreground/70 md:text-xl">{business.tagline}</p>
-          <p className="eyebrow mt-2">{business.values.join("  ·  ")}</p>
+          <p className="eyebrow mt-2 text-primary-foreground/60">{business.values.join("  ·  ")}</p>
           <div className="mt-7 flex flex-wrap justify-center gap-3">
-            <Button asChild variant="hero" size="xl">
+            <Button asChild variant="ink" size="xl">
               <a href={business.bookHref}>Book now</a>
             </Button>
             <Button asChild variant="soft" size="xl">
