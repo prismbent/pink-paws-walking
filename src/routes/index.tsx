@@ -32,7 +32,7 @@ function Index() {
       {import.meta.env.DEV && <SparkTuner />}
       {/* Above the fold — giant name with Scout stepping in front of it */}
       <section className="relative isolate flex min-h-[calc(100svh-7rem)] flex-col md:min-h-[calc(100svh-5rem)] overflow-hidden bg-primary text-primary-foreground">
-        <h1 className="wordmark animate-rise relative z-0 px-5 pt-6 text-[27vw] leading-[0.8] md:px-8 md:text-[min(23vw,30svh)]">
+        <h1 className="wordmark animate-rise relative z-0 px-5 pt-10 text-[27vw] leading-[0.8] md:px-8 md:pt-12 md:text-[min(23vw,30svh)]">
           Dog
           <br />
           Nerds
@@ -44,6 +44,12 @@ function Index() {
           className="animate-rise pointer-events-none relative z-10 -mt-[18vw] ml-auto mr-[2vw] h-[34svh] w-auto max-w-none object-contain drop-shadow-2xl md:absolute md:bottom-0 md:left-[47%] md:mt-0 md:mr-0 md:h-[94%]"
           style={{ animationDelay: "0.15s" }}
         />
+        <p
+          className="animate-rise pointer-events-none absolute left-5 top-[calc(43vw+2.5rem+14svh)] z-20 text-sm font-bold uppercase tracking-widest md:left-[47%] md:right-auto md:top-auto md:bottom-10 md:-ml-24 md:text-base"
+          style={{ animationDelay: "0.3s" }}
+        >
+          Meet Scout →
+        </p>
 
         <div className="relative z-20 mt-auto max-w-sm px-5 pb-6 pt-2 md:px-10 md:pb-10 md:pt-0">
           <p className="text-base font-medium md:text-xl">{business.tagline}</p>

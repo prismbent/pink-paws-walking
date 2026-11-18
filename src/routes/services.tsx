@@ -1,6 +1,7 @@
 import { createFileRoute, Link } from "@tanstack/react-router";
 import { ArrowRight } from "lucide-react";
 import { CtaBand } from "@/components/site/cta-band";
+import { DogMark } from "@/components/site/dog-mark";
 import { OfferBadge } from "@/components/site/offer-badge";
 import { business, services } from "@/lib/business";
 
@@ -25,6 +26,7 @@ function ServicesPage() {
   return (
     <>
       <section className="mx-auto max-w-4xl px-6 pb-8 pt-16 md:pt-24">
+        <DogMark draw className="mb-6 size-32 text-primary md:size-40" />
         <p className="eyebrow">Services & prices</p>
         <h1 className="wordmark mt-4 text-6xl md:text-8xl">Services</h1>
         <OfferBadge className="mt-6" />
