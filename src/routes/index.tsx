@@ -39,18 +39,20 @@ function Index() {
           Nerds
         </h1>
 
-        <img
-          src={scout.url}
-          alt="Scout, one of the Dog Nerds family"
-          className="animate-rise pointer-events-none relative z-10 -mt-[18vw] ml-auto mr-[2vw] h-[34svh] w-auto max-w-none object-contain drop-shadow-2xl md:absolute md:bottom-0 md:left-[47%] md:mt-0 md:mr-0 md:h-[94%]"
-          style={{ animationDelay: "0.15s" }}
-        />
-        <p
-          className="animate-rise pointer-events-none absolute left-5 top-[calc(43vw+2.5rem+14svh)] z-20 text-sm font-bold uppercase tracking-widest md:left-[calc(47%+0.34*(100svh-5rem))] md:right-auto md:top-auto md:bottom-[6.5%] md:text-base"
-          style={{ animationDelay: "0.3s" }}
-        >
-          Scout
-        </p>
+        <div className="relative -mt-[18vw] mr-[2vw] self-end md:contents">
+          <img
+            src={scout.url}
+            alt="Scout, one of the Dog Nerds family"
+            className="animate-rise pointer-events-none relative z-10 h-[34svh] w-auto max-w-none object-contain drop-shadow-2xl md:absolute md:bottom-0 md:left-[47%] md:mt-0 md:mr-0 md:h-[94%]"
+            style={{ animationDelay: "0.15s" }}
+          />
+          <p
+            className="animate-rise pointer-events-none absolute bottom-0 left-0 z-20 text-xs font-bold uppercase tracking-widest md:left-[calc(47%+0.34*(100svh-5rem))] md:right-auto md:top-auto md:bottom-[6.5%] md:text-base"
+            style={{ animationDelay: "0.3s" }}
+          >
+            Scout
+          </p>
+        </div>
 
         <div className="relative z-20 mt-auto max-w-sm pb-6 pt-2 md:pb-10 md:pt-0">
           <p className="text-base font-medium md:text-xl">{business.tagline}</p>
