@@ -48,7 +48,7 @@ function Index() {
           className="animate-rise pointer-events-none absolute left-5 top-[calc(43vw+2.5rem+14svh)] z-20 text-sm font-bold uppercase tracking-widest md:left-[47%] md:right-auto md:top-auto md:bottom-10 md:-ml-24 md:text-base"
           style={{ animationDelay: "0.3s" }}
         >
-          Meet Scout →
+          Scout
         </p>
 
         <div className="relative z-20 mt-auto max-w-sm px-5 pb-6 pt-2 md:px-10 md:pb-10 md:pt-0">
