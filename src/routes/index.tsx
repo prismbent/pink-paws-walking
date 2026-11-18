@@ -31,8 +31,9 @@ function Index() {
     <>
       {import.meta.env.DEV && <SparkTuner />}
       {/* Above the fold — giant name with Scout stepping in front of it */}
-      <section className="relative isolate flex min-h-[calc(100svh-7rem)] flex-col md:min-h-[calc(100svh-5rem)] overflow-hidden bg-primary text-primary-foreground">
-        <h1 className="wordmark animate-rise relative z-0 px-5 pt-10 text-[27vw] leading-[0.8] md:px-8 md:pt-[16svh] md:text-[min(23vw,30svh)]">
+      <section className="relative isolate flex min-h-[calc(100svh-7rem)] justify-center overflow-hidden bg-primary text-primary-foreground md:min-h-[calc(100svh-5rem)]">
+        <div className="relative flex w-full max-w-[1400px] flex-col px-5 md:px-8">
+        <h1 className="wordmark animate-rise relative z-0 pt-10 text-[27vw] leading-[0.8] md:pt-[16svh] md:text-[min(23vw,30svh)]">
           Dog
           <br />
           Nerds
@@ -51,7 +52,7 @@ function Index() {
           Scout
         </p>
 
-        <div className="relative z-20 mt-auto max-w-sm px-5 pb-6 pt-2 md:px-10 md:pb-10 md:pt-0">
+        <div className="relative z-20 mt-auto max-w-sm pb-6 pt-2 md:pb-10 md:pt-0">
           <p className="text-base font-medium md:text-xl">{business.tagline}</p>
           <p className="eyebrow mt-2 text-primary-foreground/60">{business.values.join("  ·  ")}</p>
           <div className="mt-4 flex flex-wrap gap-3 md:mt-6">
@@ -63,6 +64,7 @@ function Index() {
             </Button>
           </div>
           <OfferBadge className="mt-4 md:mt-5" />
+        </div>
         </div>
       </section>
 
