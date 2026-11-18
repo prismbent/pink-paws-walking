@@ -33,7 +33,7 @@ function Index() {
       {/* Above the fold — giant name with Scout stepping in front of it */}
       <section className="relative isolate flex min-h-[calc(100svh-7rem)] justify-center overflow-hidden bg-primary text-primary-foreground md:min-h-[calc(100svh-5rem)]">
         <div className="relative flex w-full max-w-[1400px] flex-col px-5 md:px-8">
-        <h1 className="wordmark animate-rise relative z-0 pt-10 text-[27vw] leading-[0.8] md:pt-[16svh] md:text-[min(23vw,30svh)]">
+        <h1 className="wordmark animate-rise relative z-0 pt-6 text-[min(27vw,11.7svh)] leading-[0.8] md:pt-[16svh] md:text-[min(23vw,30svh)]">
           Dog
           <br />
           Nerds
@@ -54,10 +54,10 @@ function Index() {
           </p>
         </div>
 
-        <div className="relative z-20 mt-auto max-w-sm pb-6 pt-2 md:pb-10 md:pt-0">
+        <div className="relative z-20 mt-auto max-w-sm pb-3 pt-2 md:pb-2 md:pt-0">
           <p className="text-base font-medium md:text-xl">{business.tagline}</p>
-          <p className="eyebrow mt-2 text-primary-foreground/60">{business.values.join("  ·  ")}</p>
-          <div className="mt-4 flex flex-wrap gap-3 md:mt-6">
+          <p className="eyebrow mt-2 text-primary-foreground/60 md:mt-1">{business.values.join("  ·  ")}</p>
+          <div className="mt-3 flex flex-wrap gap-3 md:mt-3">
             <Button asChild variant="ink" size="xl">
               <a href={business.bookHref}>Book now</a>
             </Button>
@@ -65,7 +65,7 @@ function Index() {
               <Link to="/services">Services</Link>
             </Button>
           </div>
-          <OfferBadge className="mt-4 md:mt-5" />
+          <OfferBadge className="mt-1.5 md:mt-3" />
         </div>
         </div>
       </section>
