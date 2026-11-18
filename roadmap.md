@@ -6,3 +6,4 @@
 - [x] Optimize Services, About, and Contact navigation without hiding searchable content
 - [x] Scout's name tilted more on mobile than desktop
 - [x] Mobile brand name raised a little (reads too long)
+- [x] Raise mobile brand name higher still (owner: "higher")
