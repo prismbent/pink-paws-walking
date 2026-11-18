@@ -4,4 +4,5 @@
 - [x] Mobile: dog higher, buttons + badge above fold
 - [x] Scout's name below his hind paw, clear of his fur
 - [x] Optimize Services, About, and Contact navigation without hiding searchable content
-- [x] Add and verify loading placeholders on slower connections
+- [x] Scout's name tilted more on mobile than desktop
+- [x] Mobile brand name raised a little (reads too long)
