@@ -3,3 +3,5 @@
 - [x] No gap between sheen end and sparkle spin
 - [x] Mobile: dog higher, buttons + badge above fold
 - [x] Scout's name below his hind paw, clear of his fur
+- [x] Optimize Services, About, and Contact navigation without hiding searchable content
+- [x] Add and verify loading placeholders on slower connections

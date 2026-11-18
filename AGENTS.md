@@ -34,3 +34,4 @@ use the editor.
 - Client dog photos are CDN assets (`src/assets/dogs/*.asset.json`) listed in `src/lib/dogs.ts`; the logo is the inline `DogMark` SVG so it can take the brand color.
 - Shared header/footer are rendered in `src/routes/__root.tsx` around `<Outlet />`; each section is its own route file.
 - Each service has a detail page at `/services/$slug` (`src/routes/services_.$slug.tsx`, un-nested so it is its own page, not a child of the services list); its content comes from the service entry in `business.ts`.
+- Preload visible route links and keep a lightweight shared pending view in the router so split page downloads show feedback without replacing server-rendered content.
