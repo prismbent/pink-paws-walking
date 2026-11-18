@@ -32,7 +32,7 @@ function Index() {
       {import.meta.env.DEV && <SparkTuner />}
       {/* Above the fold — giant name with Scout stepping in front of it */}
       <section className="relative isolate flex min-h-[calc(100svh-7rem)] flex-col md:min-h-[calc(100svh-5rem)] overflow-hidden bg-primary text-primary-foreground">
-        <h1 className="wordmark animate-rise relative z-0 px-5 pt-10 text-[27vw] leading-[0.8] md:px-8 md:pt-12 md:text-[min(23vw,30svh)]">
+        <h1 className="wordmark animate-rise relative z-0 px-5 pt-10 text-[27vw] leading-[0.8] md:px-8 md:pt-[16svh] md:text-[min(23vw,30svh)]">
           Dog
           <br />
           Nerds
