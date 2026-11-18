@@ -33,13 +33,13 @@ function Index() {
       {/* Above the fold — giant name with Scout stepping in front of it */}
       <section className="relative isolate flex min-h-[calc(100svh-7rem)] justify-center overflow-hidden bg-primary text-primary-foreground md:min-h-[calc(100svh-5rem)]">
         <div className="relative flex w-full max-w-[1400px] flex-col px-5 md:px-8">
-        <h1 className="wordmark animate-rise relative z-0 pt-6 text-[min(27vw,11.7svh)] leading-[0.8] md:pt-[16svh] md:text-[min(23vw,30svh)]">
+        <h1 className="wordmark animate-rise relative z-0 pt-[calc(1.5rem_+_min(43.2vw,18.7svh)_-_18vw_+_13.5svh)] text-[min(27vw,11.7svh)] leading-[0.8] md:pt-[16svh] md:text-[min(23vw,30svh)]">
           Dog
           <br />
           Nerds
         </h1>
 
-        <div className="relative -mt-[18vw] mr-[2vw] self-end md:contents">
+        <div className="relative mt-[calc(-1*min(43.2vw,18.7svh)_-_13.5svh)] mr-[2vw] self-end md:contents">
           <img
             src={scout.url}
             alt="Scout, one of the Dog Nerds family"
