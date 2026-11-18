@@ -47,7 +47,7 @@ function Index() {
             style={{ animationDelay: "0.15s" }}
           />
           <p
-            className="animate-rise pointer-events-none absolute bottom-0 left-0 z-20 text-xs font-bold uppercase tracking-widest md:left-[calc(47%+0.34*(100svh-5rem))] md:right-auto md:top-auto md:bottom-[6.5%] md:text-base"
+            className="animate-rise pointer-events-none absolute bottom-0 left-0 z-20 -rotate-2 text-xs font-bold uppercase tracking-widest md:left-[calc(47%+0.34*(100svh-5rem))] md:right-auto md:top-auto md:bottom-[6.5%] md:text-base"
             style={{ animationDelay: "0.3s" }}
           >
             Scout
