@@ -7,3 +7,4 @@
 - [x] Scout's name tilted more on mobile than desktop
 - [x] Mobile brand name raised a little (reads too long)
 - [x] Raise mobile brand name higher still (owner: "higher")
+- [x] Bigger mobile brand name so Scout eclipses the "s" in Nerds
