@@ -8,3 +8,4 @@
 - [x] Mobile brand name raised a little (reads too long)
 - [x] Raise mobile brand name higher still (owner: "higher")
 - [x] Bigger mobile brand name so Scout eclipses the "s" in Nerds
+- [x] Mobile: Scout moved up and to the left, name tag held clear of the letters

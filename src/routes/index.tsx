@@ -39,7 +39,7 @@ function Index() {
           Nerds
         </h1>
 
-        <div className="relative mt-[calc(-1*min(43.2vw,18.7svh)_-_12svh)] mr-[-5vw] max-md:[@media(max-height:700px)]:mr-[1vw] self-end md:contents md:mr-0">
+        <div className="relative mt-[calc(-1*min(43.2vw,18.7svh)_-_16svh)] mr-[-1vw] max-md:[@media(max-height:700px)]:mr-[5vw] self-end md:contents md:mr-0">
           <img
             src={scout.url}
             alt="Scout, one of the Dog Nerds family"
@@ -47,7 +47,7 @@ function Index() {
             style={{ animationDelay: "0.15s" }}
           />
           <p
-            className="animate-rise pointer-events-none absolute bottom-0 left-0 z-20 -rotate-4 text-xs font-bold uppercase tracking-widest md:-rotate-2 md:left-[calc(47%+0.34*(100svh-5rem))] md:right-auto md:top-auto md:bottom-[6.5%] md:text-base"
+            className="animate-rise pointer-events-none absolute bottom-[-4svh] left-[4vw] z-20 -rotate-4 text-xs font-bold uppercase tracking-widest md:-rotate-2 md:left-[calc(47%+0.34*(100svh-5rem))] md:right-auto md:top-auto md:bottom-[6.5%] md:text-base"
             style={{ animationDelay: "0.3s" }}
           >
             Scout
