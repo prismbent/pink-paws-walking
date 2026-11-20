@@ -1,5 +1,5 @@
 import { describe, expect, it } from "vitest";
-import { bookHrefFor, business, services, startingPrice } from "@/lib/business";
+import { bookHrefFor, business, owner, services, startingPrice } from "@/lib/business";
 
 const byName = (name: string) => services.find((s) => s.name === name);
 
@@ -50,5 +50,18 @@ describe("Service booking", () => {
 
   it("the offer reads First Service Free!", () => {
     expect(business.offer).toBe("First Service Free!");
+  });
+});
+
+describe("Owner", () => {
+  it("the bio is the owner's own words", () => {
+    expect(owner.bio).toBe(
+      "Five years of hands-on experience, a sharp eye for dog body language, and training in dog CPR. Your dog’s safety comes first, every visit.",
+    );
+  });
+
+  it("the cat is Lucifier, which means Bringer of Light", () => {
+    expect(owner.cat.name).toBe("Lucifier");
+    expect(owner.cat.meaning).toBe("Bringer of Light");
   });
 });

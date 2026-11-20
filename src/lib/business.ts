@@ -11,6 +11,14 @@ export const business = {
   serviceArea: "Proudly serving Santa Monica and surrounding areas",
 };
 
+/** The person behind Dog Nerds — the owner's own words. */
+export const owner = {
+  name: "Andrew",
+  bio: "Five years of hands-on experience, a sharp eye for dog body language, and training in dog CPR. Your dog’s safety comes first, every visit.",
+  /** The owner's cat, and what the name means. */
+  cat: { name: "Lucifier", meaning: "Bringer of Light" },
+};
+
 export type ServiceOption = { price: number; label: string };
 
 export type Service = {
