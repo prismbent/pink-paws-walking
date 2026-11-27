@@ -10,3 +10,9 @@
 - [x] Bigger mobile brand name so Scout eclipses the "s" in Nerds
 - [x] Mobile: Scout moved up and to the left, name tag held clear of the letters
 - [x] About page: owner section — Andrew's bio, his cat Lucifier (Bringer of Light)
+- [x] Central SEO metadata, schema, crawlability, and 404 support without visual changes
+- [x] Self-contained optimized photos and initial-HTML verification
+- [x] Automatic sitemap, robots, and independent GitHub/Netlify deployment configuration
+- [x] Deployment documentation and tests
+- [ ] Confirm live Netlify deployment — requires the owner to connect GitHub and deploy in their Netlify account
+- [x] Configure nerds4dogs.com as production origin and document Squarespace DNS pointing to Netlify

@@ -6,16 +6,13 @@ import { OfferBadge } from "@/components/site/offer-badge";
 import { bookHrefFor, business, services } from "@/lib/business";
 import { dogs } from "@/lib/dogs";
 
-/** Which client pup illustrates each service. */
-const photoFor: Record<string, string> = {
-  "individual-walks": "Bo",
-  "pack-walks": "The pack",
-  hiking: "Atticus",
-  "pet-visits": "Grace",
-  "overnight-sitting": "Cassie",
-};
+import { servicePhotoNames, serviceSeo } from "@/lib/site-config";
+import { seoHead, serviceSchema, breadcrumbs } from "@/lib/seo";
+import { PageError } from "@/components/site/page-error";
 
 export const Route = createFileRoute("/services_/$slug")({
+  staticData: { sitemap: true },
+  errorComponent: PageError,
   loader: ({ params }) => {
     const service = services.find((s) => s.slug === params.slug);
     if (!service) throw notFound();
@@ -24,18 +21,10 @@ export const Route = createFileRoute("/services_/$slug")({
   head: ({ loaderData }) => {
     const s = loaderData?.service;
     if (!s) return { meta: [{ title: "Service not found — Dog Nerds" }, { name: "robots", content: "noindex" }] };
-    const price = s.options.map((o) => `$${o.price} ${o.label}`).join(", ");
-    const title = `${s.name} — Dog Nerds`;
-    return {
-      meta: [
-        { title },
-        { name: "description", content: `${s.description} ${price}.` },
-        { property: "og:title", content: title },
-        { property: "og:description", content: `${s.name}: ${price}. ${business.offer}` },
-        { property: "og:type", content: "website" },
-        { name: "twitter:card", content: "summary_large_image" },
-      ],
-    };
+    return seoHead(serviceSeo(s), [serviceSchema(s), breadcrumbs([
+      { path: "/", name: business.name }, { path: "/services", name: "Services" },
+      { path: `/services/${s.slug}`, name: s.name },
+    ])]);
   },
   notFoundComponent: () => (
     <section className="mx-auto max-w-xl px-6 py-24 text-center">
@@ -50,7 +39,7 @@ export const Route = createFileRoute("/services_/$slug")({
 
 function ServiceDetailPage() {
   const { service: s } = Route.useLoaderData();
-  const photo = dogs.find((d) => d.name === photoFor[s.slug]);
+  const photo = dogs.find((d) => d.name === servicePhotoNames[s.slug]);
   const bookHref = bookHrefFor(s);
 
   return (
@@ -105,7 +94,7 @@ function ServiceDetailPage() {
 
         {photo && (
           <figure className="md:pt-12">
-            <img src={photo.src} alt={photo.name} className="aspect-[4/5] w-full rounded-2xl object-cover" />
+            <img src={photo.src} alt={`${photo.name}, a Dog Nerds client pictured for ${s.name.toLowerCase()}`} width={photo.width} height={photo.height} srcSet={`${photo.small} ${photo.smallWidth}w, ${photo.src} ${photo.width}w`} sizes="(min-width: 768px) 480px, calc(100vw - 48px)" decoding="async" className="aspect-[4/5] w-full rounded-2xl object-cover" />
             <figcaption className="mt-2 text-sm font-bold uppercase tracking-wide">{photo.name}</figcaption>
           </figure>
         )}

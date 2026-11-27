@@ -1,6 +1,7 @@
 import { QueryClient } from "@tanstack/react-query";
 import { createRouter } from "@tanstack/react-router";
 import { routeTree } from "./routeTree.gen";
+import { PageError } from "@/components/site/page-error";
 import { PagePending } from "@/components/site/page-pending";
 
 export const getRouter = () => {
@@ -11,6 +12,7 @@ export const getRouter = () => {
     routeTree,
     context: { queryClient },
     scrollRestoration: true,
+    defaultErrorComponent: PageError,
     // Fetch split code as links enter view, before a click (including on phones).
     defaultPreload: "viewport",
     defaultPendingComponent: PagePending,

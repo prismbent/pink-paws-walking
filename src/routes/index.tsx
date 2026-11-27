@@ -6,23 +6,14 @@ import { OfferBadge } from "@/components/site/offer-badge";
 import { SparkTuner } from "@/components/site/spark-tuner";
 import { business, services } from "@/lib/business";
 import { dogs } from "@/lib/dogs";
-import scout from "@/assets/dogs/scout-cutout.png.asset.json";
+import { images } from "@/lib/images";
+import { pageSeo } from "@/lib/site-config";
+import { seoHead, pageSchema } from "@/lib/seo";
+const scout = images["scout-cutout"];
 
 export const Route = createFileRoute("/")({
-  head: () => ({
-    meta: [
-      { title: "Dog Nerds — Professional Pet Care Services" },
-      {
-        name: "description",
-        content:
-          "Reliable, experienced, insured pet care: individual and pack walks, weekend hikes, pet visits and overnight sitting. First service free.",
-      },
-      { property: "og:title", content: "Dog Nerds — Professional Pet Care Services" },
-      { property: "og:description", content: "Reliable. Experienced. Insured. Your first service is free." },
-      { property: "og:type", content: "website" },
-      { name: "twitter:card", content: "summary_large_image" },
-    ],
-  }),
+  staticData: { sitemap: true },
+  head: () => seoHead(pageSeo.home, [pageSchema("/", pageSeo.home.title)]),
   component: Index,
 });
 
@@ -41,8 +32,12 @@ function Index() {
 
         <div className="relative mt-[calc(-1*min(43.2vw,18.7svh)_-_16svh)] mr-[-1vw] max-md:[@media(max-height:700px)]:mr-[5vw] self-end md:contents md:mr-0">
           <img
-            src={scout.url}
-            alt="Scout, one of the Dog Nerds family"
+            src={scout.src}
+            width={scout.width}
+            height={scout.height}
+            fetchPriority="high"
+            decoding="async"
+            alt="Scout, a brown-and-white Dog Nerds client dog"
             className="animate-rise pointer-events-none relative z-10 h-[34svh] w-auto max-w-none object-contain drop-shadow-2xl md:absolute md:bottom-0 md:left-[47%] md:mt-0 md:mr-0 md:h-[94%]"
             style={{ animationDelay: "0.15s" }}
           />
@@ -74,7 +69,7 @@ function Index() {
       <section className="mx-auto max-w-4xl px-6 py-20">
         <div className="flex items-end justify-between gap-4">
           <h2 className="text-3xl font-semibold md:text-4xl">Services</h2>
-          <Link to="/services" className="inline-flex items-center gap-1 text-sm text-muted-foreground hover:text-foreground">
+          <Link to="/services" aria-label="View all dog walking and pet care services" className="inline-flex items-center gap-1 text-sm text-muted-foreground hover:text-foreground">
             Details <ArrowRight className="size-4" />
           </Link>
         </div>
@@ -82,7 +77,7 @@ function Index() {
           {services.map((s) => (
             <li key={s.slug} className="flex items-baseline justify-between gap-6 border-b border-border py-5">
               <div>
-                <p className="text-lg font-semibold">{s.name}</p>
+                <h3 className="text-lg font-semibold">{s.name}</h3>
                 <p className="text-sm text-muted-foreground">
                   {s.options.map((o) => o.label).join(" / ")}
                   {s.note ? ` · ${s.note}` : ""}
@@ -95,6 +90,7 @@ function Index() {
                 <Link
                   to="/services/$slug"
                   params={{ slug: s.slug }}
+                  aria-label={`More details about ${s.name}`}
                   className="mt-1 inline-flex items-center gap-1 text-sm font-semibold text-primary-deep hover:underline"
                 >
                   More details <ArrowRight className="size-3.5" />
@@ -114,7 +110,7 @@ function Index() {
           <div className="animate-marquee flex w-max gap-4 px-6">
             {[...dogs, ...dogs].map((d, i) => (
               <figure key={`${d.name}-${i}`} className="w-44 shrink-0 md:w-52" aria-hidden={i >= dogs.length}>
-                <img src={d.src} alt={d.name} loading="lazy" className="aspect-[3/4] w-full rounded-xl object-cover" />
+                <img src={d.src} alt={`${d.name}, part of the Dog Nerds pet care family`} width={d.width} height={d.height} srcSet={`${d.small} ${d.smallWidth}w, ${d.src} ${d.width}w`} sizes="(min-width: 768px) 208px, 176px" decoding="async" loading="lazy" className="aspect-[3/4] w-full rounded-xl object-cover" />
                 <figcaption className="mt-2 text-sm font-bold uppercase tracking-wide">{d.name}</figcaption>
               </figure>
             ))}

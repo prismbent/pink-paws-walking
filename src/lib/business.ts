@@ -9,6 +9,7 @@ export const business = {
   bookHref: "mailto:nerds4dogs@gmail.com?subject=Booking%20request",
   offer: "First Service Free!",
   serviceArea: "Proudly serving Santa Monica and surrounding areas",
+  areasServed: ["Santa Monica"],
 };
 
 /** The person behind Dog Nerds — the owner's own words. */

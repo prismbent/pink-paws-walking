@@ -3,6 +3,8 @@
     "src/**/*.ts",
     "src/**/*.tsx",
     "vite.config.ts",
+    "vite.netlify.config.ts",
+    "build/**/*.ts",
     "vitest.config.ts",
     "eslint.config.js"
   ],

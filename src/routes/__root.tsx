@@ -10,6 +10,9 @@ import {
 } from "@tanstack/react-router";
 import { useEffect, type ReactNode } from "react";
 
+import { business } from "@/lib/business";
+import { absoluteUrl, businessSchema, siteConfig } from "@/lib/site-config";
+import "@/lib/sitemap";
 import appCss from "../styles.css?url";
 import { SiteHeader } from "@/components/site/site-header";
 import { SiteFooter } from "@/components/site/site-footer";
@@ -76,19 +79,24 @@ function ErrorComponent({ error, reset }: ErrorComponentProps) {
 }
 
 export const Route = createRootRouteWithContext<{ queryClient: QueryClient }>()({
-  head: () => ({
-    // Replace these placeholders with the app's name and description when first building the app.
-    // Each content route, / included, must still set its own head(). Never add og:image or
-    // twitter:image here: every page without its own would inherit the root's preview image.
+  staticData: { sitemap: false },
+  head: ({ matches }) => ({
     meta: [
       { charSet: "utf-8" },
       { name: "viewport", content: "width=device-width, initial-scale=1" },
-      { title: "Dog Nerds — Professional Pet Care" },
-      { name: "description", content: "Reliable, experienced, insured dog walking, hiking, pet visits and overnight sitting." },
-      { property: "og:title", content: "Dog Nerds — Professional Pet Care" },
-      { property: "og:description", content: "Reliable, experienced, insured dog walking, hiking, pet visits and overnight sitting." },
+      { title: `Page unavailable — ${business.name}` },
+      { property: "og:site_name", content: business.name },
       { property: "og:type", content: "website" },
-      { name: "twitter:card", content: "summary_large_image" },
+      ...(matches.length === 1 || siteConfig.noindex ? [{ name: "robots", content: "noindex" }] : []),
+      ...(siteConfig.googleVerification ? [{ name: "google-site-verification", content: siteConfig.googleVerification }] : []),
+    ],
+    scripts: [
+      { type: "application/ld+json", children: JSON.stringify(businessSchema) },
+      { type: "application/ld+json", children: JSON.stringify({
+        "@context": "https://schema.org", "@type": "WebSite", "@id": absoluteUrl("/#website"),
+        url: siteConfig.url, name: business.name, inLanguage: siteConfig.language,
+        publisher: { "@id": absoluteUrl("/#business") },
+      }) },
     ],
     links: [
       {

@@ -31,7 +31,10 @@ use the editor.
 
 ## Project rules
 - Business details (name, contact, services, prices) live in `src/lib/business.ts`; pages read from it so edits happen in one place. `src/test/business.test.ts` guards the prices.
-- Client dog photos are CDN assets (`src/assets/dogs/*.asset.json`) listed in `src/lib/dogs.ts`; the logo is the inline `DogMark` SVG so it can take the brand color.
+- Photos are self-hosted WebP renditions in `public/images`, catalogued in `src/lib/images.ts` and `src/lib/dogs.ts`; this keeps independent deployments free of a hosting-specific asset proxy. Retain unused CDN pointers for earlier published versions.
 - Shared header/footer are rendered in `src/routes/__root.tsx` around `<Outlet />`; each section is its own route file.
 - Each service has a detail page at `/services/$slug` (`src/routes/services_.$slug.tsx`, un-nested so it is its own page, not a child of the services list); its content comes from the service entry in `business.ts`.
 - Preload visible route links and keep a lightweight shared pending view in the router so split page downloads show feedback without replacing server-rendered content.
+- Centralize the production origin and URL validation in `src/lib/site-origin.ts`, page metadata in `src/lib/site-config.ts`, schema/head generation in `src/lib/seo.ts`, and business facts in the existing business module so deploy output and page metadata share one origin policy.
+- Every route declares its required sitemap decision; the runtime sitemap derives static URLs from the router and dynamic URLs from the public service collection, with no fabricated lastmod dates.
+- Use `vite.netlify.config.ts` for independent Netlify builds with Nitro's Netlify SSR adapter and explicit public-page prerendering; the editor config stays separate so preview infrastructure cannot leak into deployment.

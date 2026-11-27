@@ -4,17 +4,12 @@ import { DogMark } from "@/components/site/dog-mark";
 import { OfferBadge } from "@/components/site/offer-badge";
 import { business } from "@/lib/business";
 
+import { pageSeo } from "@/lib/site-config";
+import { seoHead, pageSchema, breadcrumbs } from "@/lib/seo";
+
 export const Route = createFileRoute("/contact")({
-  head: () => ({
-    meta: [
-      { title: "Contact & Booking — Dog Nerds" },
-      { name: "description", content: "Call or text (781) 801-4847, or email nerds4dogs@gmail.com to book." },
-      { property: "og:title", content: "Contact Dog Nerds" },
-      { property: "og:description", content: "Call, text or email to book your first free service." },
-      { property: "og:type", content: "website" },
-      { name: "twitter:card", content: "summary_large_image" },
-    ],
-  }),
+  staticData: { sitemap: true },
+  head: () => seoHead(pageSeo.contact, [pageSchema("/contact", pageSeo.contact.title, "ContactPage"), breadcrumbs([{ path: "/", name: business.name }, { path: "/contact", name: "Contact" }])]),
   component: ContactPage,
 });
 

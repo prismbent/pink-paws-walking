@@ -5,20 +5,12 @@ import { DogMark } from "@/components/site/dog-mark";
 import { OfferBadge } from "@/components/site/offer-badge";
 import { business, services } from "@/lib/business";
 
+import { pageSeo } from "@/lib/site-config";
+import { seoHead, pageSchema, breadcrumbs } from "@/lib/seo";
+
 export const Route = createFileRoute("/services")({
-  head: () => ({
-    meta: [
-      { title: "Services & Prices — Dog Nerds" },
-      {
-        name: "description",
-        content: "Individual walks from $32, pack walks, weekend hikes, pet visits and overnight sitting. First service free.",
-      },
-      { property: "og:title", content: "Services & Prices — Dog Nerds" },
-      { property: "og:description", content: "Walks, hikes, pet visits and overnight sitting. First service free." },
-      { property: "og:type", content: "website" },
-      { name: "twitter:card", content: "summary_large_image" },
-    ],
-  }),
+  staticData: { sitemap: true },
+  head: () => seoHead(pageSeo.services, [pageSchema("/services", pageSeo.services.title, "CollectionPage"), breadcrumbs([{ path: "/", name: business.name }, { path: "/services", name: "Services" }])]),
   component: ServicesPage,
 });
 
@@ -42,6 +34,7 @@ function ServicesPage() {
               <Link
                 to="/services/$slug"
                 params={{ slug: s.slug }}
+                aria-label={`More details about ${s.name}`}
                 className="mt-4 inline-flex items-center gap-1 text-sm font-semibold text-primary-deep hover:underline"
               >
                 More details <ArrowRight className="size-4" />

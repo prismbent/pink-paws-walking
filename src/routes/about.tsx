@@ -2,24 +2,15 @@ import { createFileRoute } from "@tanstack/react-router";
 import { CtaBand } from "@/components/site/cta-band";
 import { business, owner } from "@/lib/business";
 import { dogs } from "@/lib/dogs";
-import ownerPhoto from "@/assets/owner.jpg.asset.json";
-import lucifierPhoto from "@/assets/lucifier.jpg.asset.json";
+import { images } from "@/lib/images";
+import { pageSeo } from "@/lib/site-config";
+import { seoHead, pageSchema, breadcrumbs } from "@/lib/seo";
+const ownerPhoto = images.owner;
+const lucifierPhoto = images.lucifier;
 
 export const Route = createFileRoute("/about")({
-  head: () => ({
-    meta: [
-      { title: "About — The Dog Nerds Family" },
-      {
-        name: "description",
-        content:
-          "Meet Andrew, the owner of Dog Nerds — five years of hands-on experience and dog CPR training — plus the pups we walk, hike and care for.",
-      },
-      { property: "og:title", content: "The Dog Nerds Family" },
-      { property: "og:description", content: "Reliable, experienced, insured pet care — meet the pack." },
-      { property: "og:type", content: "website" },
-      { name: "twitter:card", content: "summary_large_image" },
-    ],
-  }),
+  staticData: { sitemap: true },
+  head: () => seoHead(pageSeo.about, [pageSchema("/about", pageSeo.about.title, "AboutPage"), breadcrumbs([{ path: "/", name: business.name }, { path: "/about", name: "About" }])]),
   component: AboutPage,
 });
 
@@ -38,7 +29,12 @@ function AboutPage() {
       <section className="mx-auto max-w-6xl px-6 pb-16 md:pb-24">
         <div className="grid items-start gap-8 md:grid-cols-[0.9fr_1fr] md:gap-14">
           <img
-            src={ownerPhoto.url}
+            src={ownerPhoto.src}
+            width={ownerPhoto.width}
+            height={ownerPhoto.height}
+            decoding="async"
+            srcSet={`${ownerPhoto.small} ${ownerPhoto.smallWidth}w, ${ownerPhoto.src} ${ownerPhoto.width}w`}
+            sizes="(min-width: 768px) 480px, calc(100vw - 48px)"
             alt={`${owner.name}, the Dog Nerds owner, standing with a Great Dane`}
             loading="lazy"
             className="aspect-[4/5] w-full rounded-xl object-cover object-top"
@@ -50,7 +46,10 @@ function AboutPage() {
 
             <div className="mt-8 flex items-center gap-4 border-t border-border pt-6">
               <img
-                src={lucifierPhoto.url}
+                src={lucifierPhoto.small}
+                width={lucifierPhoto.width}
+                height={lucifierPhoto.height}
+                decoding="async"
                 alt={`${owner.cat.name}, ${owner.name}'s cat`}
                 loading="lazy"
                 className="size-20 shrink-0 rounded-lg object-cover md:size-24"
@@ -70,7 +69,7 @@ function AboutPage() {
         <div className="columns-2 gap-4 md:columns-3 [&>figure]:mb-4">
           {dogs.map((d) => (
             <figure key={d.name} className="break-inside-avoid">
-              <img src={d.src} alt={d.name} loading="lazy" className="w-full rounded-xl" />
+              <img src={d.src} alt={`${d.name}, part of the Dog Nerds pet care family`} width={d.width} height={d.height} srcSet={`${d.small} ${d.smallWidth}w, ${d.src} ${d.width}w`} sizes="(min-width: 768px) 350px, calc((100vw - 64px) / 2)" decoding="async" loading="lazy" className="w-full rounded-xl" />
               <figcaption className="mt-2 text-sm text-muted-foreground">{d.name}</figcaption>
             </figure>
           ))}
