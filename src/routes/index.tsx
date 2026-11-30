@@ -4,6 +4,7 @@ import { Button } from "@/components/ui/button";
 import { CtaBand } from "@/components/site/cta-band";
 import { OfferBadge } from "@/components/site/offer-badge";
 import { SparkTuner } from "@/components/site/spark-tuner";
+import { DogMark } from "@/components/site/dog-mark";
 import { business, services } from "@/lib/business";
 import { dogs } from "@/lib/dogs";
 import { images } from "@/lib/images";
@@ -22,15 +23,13 @@ function Index() {
     <>
       {import.meta.env.DEV && <SparkTuner />}
       {/* Above the fold — giant name with Scout stepping in front of it */}
-      <section className="relative isolate flex min-h-[calc(100svh-7rem)] justify-center overflow-hidden bg-primary text-primary-foreground md:min-h-[calc(100svh-5rem)]">
-        <div className="relative flex w-full max-w-[1400px] flex-col px-5 md:px-8">
-        <h1 className="wordmark animate-rise relative z-0 pt-[calc(1.5rem_+_min(43.2vw,18.7svh)_-_18vw_+_4.2svh)] max-md:[@media(max-height:640px)]:pt-[calc(1.5rem_+_min(43.2vw,18.7svh)_-_18vw_-_1.5svh)] text-[min(52vw,20svh)] tracking-[-0.08em] leading-[0.8] md:pt-[16svh] md:tracking-normal md:text-[min(23vw,30svh)]">
-          Dog
-          <br />
-          Nerds
+      <section className="home-splash relative isolate flex justify-center bg-primary text-primary-foreground">
+        <div className="home-splash-inner relative flex w-full max-w-[1400px] flex-col px-5 md:px-8">
+        <h1 className="home-wordmark wordmark animate-rise relative z-0">
+          <span className="flex items-center gap-3 md:gap-5">Dog <DogMark draw className="home-dogmark shrink-0" /></span>
+          <span className="block">Nerds</span>
         </h1>
 
-        <div className="relative mt-[calc(-1*min(43.2vw,18.7svh)_-_16svh)] mr-[-1vw] max-md:[@media(max-height:700px)]:mr-[5vw] self-end md:contents md:mr-0">
           <img
             src={scout.src}
             width={scout.width}
@@ -38,29 +37,25 @@ function Index() {
             fetchPriority="high"
             decoding="async"
             alt="Scout, a brown-and-white Dog Nerds client dog"
-            className="animate-rise pointer-events-none relative z-10 h-[34svh] w-auto max-w-none object-contain drop-shadow-2xl md:absolute md:bottom-0 md:left-[47%] md:mt-0 md:mr-0 md:h-[94%]"
+            className="home-scout animate-rise pointer-events-none absolute z-10 w-auto max-w-none object-contain drop-shadow-2xl"
             style={{ animationDelay: "0.15s" }}
           />
-        </div>
 
-        <div className="relative z-20 mt-auto max-w-sm pb-3 pt-2 md:pb-2 md:pt-0">
+        <div className="home-intro relative z-20 max-w-sm">
           <p className="text-base font-medium md:text-xl">{business.tagline}</p>
-          <p className="eyebrow mt-2 text-primary-foreground/60 md:mt-1">{business.values.join("  ·  ")}</p>
-          <div className="mt-3 flex flex-wrap gap-3 md:mt-3">
+          <p className="eyebrow home-values text-primary-foreground/60">{business.values.join("  ·  ")}</p>
+          <div className="home-booking flex flex-wrap gap-3">
             <Button asChild variant="ink" size="xl">
               <a href={business.bookHref}>Book now</a>
             </Button>
-            <Button asChild variant="soft" size="xl">
-              <Link to="/services">Services</Link>
-            </Button>
           </div>
-          <OfferBadge className="mt-1 md:mt-3" />
+          <OfferBadge className="home-offer" />
         </div>
         </div>
       </section>
 
       {/* Services, at a glance */}
-      <section className="mx-auto max-w-4xl px-6 py-20">
+      <section className="home-services mx-auto max-w-4xl px-6 pb-20">
         <div className="flex items-end justify-between gap-4">
           <h2 className="text-3xl font-semibold md:text-4xl">Services</h2>
           <Link to="/services" aria-label="View all dog walking and pet care services" className="inline-flex items-center gap-1 text-sm text-muted-foreground hover:text-foreground">

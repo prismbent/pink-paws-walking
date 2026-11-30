@@ -16,3 +16,4 @@
 - [x] Deployment documentation and tests
 - [ ] Confirm live Netlify deployment — requires the owner to connect GitHub and deploy in their Netlify account
 - [x] Configure nerds4dogs.com as production origin and document Squarespace DNS pointing to Netlify
+- [x] Rebalance home name, dog-face logo, Scout at the background edge, and booking/offer spacing; remove the extra Services button
