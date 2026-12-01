@@ -182,22 +182,32 @@
   }
 }
 
-/* A broad animated mask reveals the finished mark at full thickness, without a fill fade. */
-.dogmark-mask { mask-type: alpha; }
+/* One pen draws the mark: --dog-pen runs 0 to 1 once, slow at first, and each stroke uncovers its own share of it. */
+@property --dog-pen {
+  syntax: "<number>";
+  inherits: true;
+  initial-value: 1;
+}
+.dogmark-mask {
+  mask-type: alpha;
+  --dog-pen: 1;
+  animation: dog-pen 3s cubic-bezier(0.55, 0, 0.9, 0.7) both;
+}
 .dogmark-draw {
   fill: none;
   stroke: currentColor;
-  stroke-width: 600;
   stroke-linecap: round;
   stroke-linejoin: round;
-  stroke-dasharray: 1;
-  stroke-dashoffset: 1;
-  animation: dog-trace 1.9s cubic-bezier(0.45, 0.05, 0.35, 1) forwards;
+  stroke-dasharray: 1px;
+  stroke-dashoffset: calc(clamp(0, (var(--pen-start) + var(--pen-span) - var(--dog-pen)) / var(--pen-span), 1) * 1px);
 }
 
-@keyframes dog-trace {
+@keyframes dog-pen {
+  from {
+    --dog-pen: 0;
+  }
   to {
-    stroke-dashoffset: 0;
+    --dog-pen: 1;
   }
 }
 
@@ -219,11 +229,8 @@
   .animate-rise,
   .animate-wiggle,
   .animate-marquee,
-  .dogmark-draw {
+  .dogmark-mask {
     animation: none;
-  }
-  .dogmark-draw {
-    stroke-dashoffset: 0;
   }
 }
 
