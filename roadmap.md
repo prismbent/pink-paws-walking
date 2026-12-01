@@ -24,3 +24,5 @@
 - [x] Move the cat into the animal photos and remove the About-page cat blurb
 - [x] Make the logo animation's starting speed a little faster
 - [x] Capitalize Family in The Dog Nerds Family headings
+- [x] Add a distinct icon beside each service detail title
+- [x] Make the logo animation start drawing faster again

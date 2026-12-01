@@ -1,5 +1,5 @@
 import { createFileRoute, Link, notFound } from "@tanstack/react-router";
-import { ArrowLeft, Check } from "lucide-react";
+import { ArrowLeft, Check, Dog, UsersRound, Mountain, House, Moon, type LucideIcon } from "lucide-react";
 import { Button } from "@/components/ui/button";
 import { CtaBand } from "@/components/site/cta-band";
 import { OfferBadge } from "@/components/site/offer-badge";
@@ -9,6 +9,14 @@ import { dogs } from "@/lib/dogs";
 import { servicePhotoNames, serviceSeo } from "@/lib/site-config";
 import { seoHead, serviceSchema, breadcrumbs } from "@/lib/seo";
 import { PageError } from "@/components/site/page-error";
+
+const serviceIcons: Record<string, LucideIcon> = {
+  "individual-walks": Dog,
+  "pack-walks": UsersRound,
+  hiking: Mountain,
+  "pet-visits": House,
+  "overnight-sitting": Moon,
+};
 
 export const Route = createFileRoute("/services_/$slug")({
   staticData: { sitemap: true },
@@ -41,6 +49,7 @@ function ServiceDetailPage() {
   const { service: s } = Route.useLoaderData();
   const photo = dogs.find((d) => d.name === servicePhotoNames[s.slug]);
   const bookHref = bookHrefFor(s);
+  const ServiceIcon = serviceIcons[s.slug] ?? Dog;
 
   return (
     <>
@@ -49,7 +58,10 @@ function ServiceDetailPage() {
           <Link to="/services" className="inline-flex items-center gap-1 text-sm text-muted-foreground hover:text-foreground">
             <ArrowLeft className="size-4" /> All services
           </Link>
-          <h1 className="wordmark mt-6 text-6xl md:text-8xl">{s.name}</h1>
+          <div className="mt-6 flex items-start gap-3 md:gap-4">
+            <ServiceIcon aria-hidden="true" strokeWidth={1.5} className="mt-3 size-8 shrink-0 text-primary-deep md:mt-5 md:size-10" />
+            <h1 className="wordmark min-w-0 text-6xl md:text-8xl">{s.name}</h1>
+          </div>
           {s.note && <p className="mt-3 text-sm font-semibold text-primary-deep">{s.note}</p>}
           <p className="mt-6 max-w-xl text-lg text-muted-foreground">{s.description}</p>
 

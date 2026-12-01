@@ -191,7 +191,7 @@
 .dogmark-mask {
   mask-type: alpha;
   --dog-pen: 1;
-  animation: dog-pen 1.7s cubic-bezier(0.3, 0.36, 0.85, 0.65) both;
+  animation: dog-pen 1.7s cubic-bezier(0.2, 0.42, 0.85, 0.65) both;
 }
 .dogmark-draw {
   fill: none;
