@@ -8,7 +8,7 @@ export function CtaBand() {
         Ready to <span className="text-primary">unleash?</span>
       </h2>
       <p className="mx-auto mt-5 max-w-md text-muted-foreground">
-        Lock in your dog's next powerhouse walk in seconds.
+        Lock in your dog's next walk in seconds.
       </p>
       <Button asChild variant="hero" size="xl" className="mt-8">
         <a href={business.bookHref}>Book now</a>

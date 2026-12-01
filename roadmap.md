@@ -19,3 +19,5 @@
 - [x] Rebalance home name, dog-face logo, Scout at the background edge, and booking/offer spacing; remove the extra Services button
 - [x] Add space above Book now and reveal the logo with full-thickness drawn strokes
 - [x] Logo draws as one continuous stroke, a little slower, starting slow and ramping up
+- [x] Logo draw starts quicker, same ending speed
+- [x] Remove "powerhouse" from the booking banner line
