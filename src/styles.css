@@ -254,6 +254,20 @@
   }
 }
 
+/* Mosaic tiles softly appear in staggered waves without moving the layout. */
+@media (prefers-reduced-motion: no-preference) {
+  .about-mosaic.is-reveal-ready > figure {
+    opacity: 0;
+    transition: opacity 0.9s cubic-bezier(0.22, 0.61, 0.36, 1);
+  }
+  .about-mosaic.is-reveal-ready > figure:nth-child(6n + 2) { transition-delay: 0.12s; }
+  .about-mosaic.is-reveal-ready > figure:nth-child(6n + 3) { transition-delay: 0.24s; }
+  .about-mosaic.is-reveal-ready > figure:nth-child(6n + 4) { transition-delay: 0.08s; }
+  .about-mosaic.is-reveal-ready > figure:nth-child(6n + 5) { transition-delay: 0.2s; }
+  .about-mosaic.is-reveal-ready > figure:nth-child(6n) { transition-delay: 0.32s; }
+  .about-mosaic.is-reveal-ready > figure.is-visible { opacity: 1; }
+}
+
 /* Offer badge sheen: a soft light band sweeps across every few seconds. */
 .offer-sheen { position: relative; overflow: hidden; isolation: isolate; }
 .offer-sheen::after {

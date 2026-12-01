@@ -16,6 +16,7 @@ export const Route = createFileRoute("/about")({
 
 function AboutPage() {
   const ownerPhotoRef = useRef<HTMLImageElement>(null);
+  const galleryRef = useRef<HTMLDivElement>(null);
   const [ownerPhotoVisible, setOwnerPhotoVisible] = useState(false);
 
   useEffect(() => {
@@ -37,6 +38,28 @@ function AboutPage() {
     );
     observer.observe(photo);
     return () => observer.disconnect();
+  }, []);
+
+  useEffect(() => {
+    const gallery = galleryRef.current;
+    if (!gallery || !("IntersectionObserver" in window) || window.matchMedia("(prefers-reduced-motion: reduce)").matches) return;
+
+    const observer = new IntersectionObserver(
+      (entries) => {
+        for (const entry of entries) {
+          if (!entry.isIntersecting) continue;
+          entry.target.classList.add("is-visible");
+          observer.unobserve(entry.target);
+        }
+      },
+      { threshold: 0.12 },
+    );
+    gallery.classList.add("is-reveal-ready");
+    gallery.querySelectorAll("figure").forEach((tile) => observer.observe(tile));
+    return () => {
+      observer.disconnect();
+      gallery.classList.remove("is-reveal-ready");
+    };
   }, []);
 
   return (
@@ -74,7 +97,7 @@ function AboutPage() {
       </section>
 
       <section className="mx-auto max-w-6xl px-6">
-        <div className="columns-2 gap-4 md:columns-3 [&>figure]:mb-4">
+        <div ref={galleryRef} className="about-mosaic columns-2 gap-4 md:columns-3 [&>figure]:mb-4">
           {dogs.map((d) => (
             <figure key={d.name} className="break-inside-avoid">
               <img src={d.src} alt={`${d.name}, part of the Dog Nerds pet care family`} width={d.width} height={d.height} srcSet={`${d.small} ${d.smallWidth}w, ${d.src} ${d.width}w`} sizes="(min-width: 768px) 350px, calc((100vw - 64px) / 2)" decoding="async" loading="lazy" className="w-full rounded-xl" />
