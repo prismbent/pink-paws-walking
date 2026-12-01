@@ -59,8 +59,8 @@ function ServiceDetailPage() {
             <ArrowLeft className="size-4" /> All services
           </Link>
           <div className="mt-6 flex items-start gap-3 md:gap-4">
-            <ServiceIcon aria-hidden="true" strokeWidth={1.5} className="mt-3 size-8 shrink-0 text-primary-deep md:mt-5 md:size-10" />
             <h1 className="wordmark min-w-0 text-6xl md:text-8xl">{s.name}</h1>
+            <ServiceIcon aria-hidden="true" strokeWidth={1.5} className="mt-3 size-8 shrink-0 text-primary-deep md:mt-5 md:size-10" />
           </div>
           {s.note && <p className="mt-3 text-sm font-semibold text-primary-deep">{s.note}</p>}
           <p className="mt-6 max-w-xl text-lg text-muted-foreground">{s.description}</p>
