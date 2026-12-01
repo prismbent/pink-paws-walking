@@ -21,3 +21,6 @@
 - [x] Logo draws as one continuous stroke, a little slower, starting slow and ramping up
 - [x] Logo draw starts quicker, same ending speed
 - [x] Remove "powerhouse" from the booking banner line
+- [x] Move the cat into the animal photos and remove the About-page cat blurb
+- [x] Make the logo animation's starting speed a little faster
+- [x] Capitalize Family in The Dog Nerds Family headings

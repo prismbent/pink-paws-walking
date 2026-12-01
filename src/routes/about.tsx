@@ -6,7 +6,6 @@ import { images } from "@/lib/images";
 import { pageSeo } from "@/lib/site-config";
 import { seoHead, pageSchema, breadcrumbs } from "@/lib/seo";
 const ownerPhoto = images.owner;
-const lucifierPhoto = images.lucifier;
 
 export const Route = createFileRoute("/about")({
   staticData: { sitemap: true },
@@ -19,9 +18,9 @@ function AboutPage() {
     <>
       <section className="mx-auto max-w-4xl px-6 pb-12 pt-16 md:pt-24">
         <p className="eyebrow">About</p>
-        <h1 className="wordmark mt-4 text-6xl md:text-8xl">The Dog Nerds family</h1>
+        <h1 className="wordmark mt-4 text-6xl md:text-8xl">The Dog Nerds Family</h1>
         <p className="mt-6 max-w-xl text-lg text-muted-foreground">
-          {business.tagline}. {business.values.join(". ")}. Here are a few of the pups we're lucky to know.
+          {business.tagline}. {business.values.join(". ")}. Here are a few of the pets we're lucky to know.
         </p>
       </section>
 
@@ -44,23 +43,6 @@ function AboutPage() {
             <h2 className="wordmark mt-3 text-5xl md:text-7xl">{owner.name}</h2>
             <p className="mt-6 max-w-lg text-lg text-muted-foreground md:text-xl">{owner.bio}</p>
 
-            <div className="mt-8 flex items-center gap-4 border-t border-border pt-6">
-              <img
-                src={lucifierPhoto.small}
-                width={lucifierPhoto.width}
-                height={lucifierPhoto.height}
-                decoding="async"
-                alt={`${owner.cat.name}, ${owner.name}'s cat`}
-                loading="lazy"
-                className="size-20 shrink-0 rounded-lg object-cover md:size-24"
-              />
-              <p className="text-sm text-muted-foreground md:text-base">
-                <span className="font-bold uppercase tracking-wide text-foreground">{owner.cat.name}</span>
-                {" — "}
-                {owner.name}
-                &#39;s cat, whose name means <span className="font-semibold italic">{owner.cat.meaning}</span>.
-              </p>
-            </div>
           </div>
         </div>
       </section>

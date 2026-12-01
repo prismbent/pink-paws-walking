@@ -1,6 +1,7 @@
 import { images } from "./images";
+import { owner } from "./business";
 
-/** The Dog Nerds Family — real clients' pups from the owner's site. */
+/** The Dog Nerds Family — client dogs and the owner's cat. */
 export const dogs = [
   { name: "Atticus", ...images.atticus },
   { name: "Bo", ...images.bo },
@@ -11,5 +12,6 @@ export const dogs = [
   { name: "Rue", ...images.rue },
   { name: "Jeff", ...images.jeff },
   { name: "Grace", ...images.grace },
+  { name: owner.cat.name, ...images.lucifier },
   { name: "The pack", ...images.group },
 ];

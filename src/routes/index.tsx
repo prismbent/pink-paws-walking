@@ -93,7 +93,7 @@ function Index() {
       {/* Family */}
       <section className="py-20">
         <div className="mx-auto max-w-6xl px-6">
-          <h2 className="text-3xl font-semibold md:text-4xl">The Dog Nerds family</h2>
+          <h2 className="text-3xl font-semibold md:text-4xl">The Dog Nerds Family</h2>
         </div>
         <div className="mt-8 overflow-hidden pb-4">
           <div className="animate-marquee flex w-max gap-4 px-6">
