@@ -234,6 +234,26 @@
   }
 }
 
+/* Andrew's portrait fades in once, when it enters the viewport. */
+.owner-photo-reveal {
+  opacity: 1;
+}
+@media (scripting: enabled) {
+  .owner-photo-reveal {
+    opacity: 0;
+    transition: opacity 0.9s ease-out;
+  }
+  .owner-photo-reveal.is-visible {
+    opacity: 1;
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  .owner-photo-reveal {
+    opacity: 1;
+    transition: none;
+  }
+}
+
 /* Offer badge sheen: a soft light band sweeps across every few seconds. */
 .offer-sheen { position: relative; overflow: hidden; isolation: isolate; }
 .offer-sheen::after {

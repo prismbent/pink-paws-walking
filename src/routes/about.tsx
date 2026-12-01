@@ -1,4 +1,5 @@
 import { createFileRoute } from "@tanstack/react-router";
+import { useEffect, useRef, useState } from "react";
 import { CtaBand } from "@/components/site/cta-band";
 import { business, owner } from "@/lib/business";
 import { dogs } from "@/lib/dogs";
@@ -14,6 +15,30 @@ export const Route = createFileRoute("/about")({
 });
 
 function AboutPage() {
+  const ownerPhotoRef = useRef<HTMLImageElement>(null);
+  const [ownerPhotoVisible, setOwnerPhotoVisible] = useState(false);
+
+  useEffect(() => {
+    const photo = ownerPhotoRef.current;
+    if (!photo) return;
+
+    if (!("IntersectionObserver" in window) || window.matchMedia("(prefers-reduced-motion: reduce)").matches) {
+      setOwnerPhotoVisible(true);
+      return;
+    }
+
+    const observer = new IntersectionObserver(
+      ([entry]) => {
+        if (!entry?.isIntersecting) return;
+        setOwnerPhotoVisible(true);
+        observer.disconnect();
+      },
+      { threshold: 0.15 },
+    );
+    observer.observe(photo);
+    return () => observer.disconnect();
+  }, []);
+
   return (
     <>
       <section className="mx-auto max-w-4xl px-6 pb-12 pt-16 md:pt-24">
@@ -28,6 +53,7 @@ function AboutPage() {
       <section className="mx-auto max-w-6xl px-6 pb-16 md:pb-24">
         <div className="grid items-start gap-8 md:grid-cols-[0.9fr_1fr] md:gap-14">
           <img
+            ref={ownerPhotoRef}
             src={ownerPhoto.src}
             width={ownerPhoto.width}
             height={ownerPhoto.height}
@@ -36,7 +62,7 @@ function AboutPage() {
             sizes="(min-width: 768px) 480px, calc(100vw - 48px)"
             alt={`${owner.name}, the Dog Nerds owner, standing with a Great Dane`}
             loading="lazy"
-            className="aspect-[4/5] w-full rounded-xl object-cover object-top"
+            className={`owner-photo-reveal aspect-[4/5] w-full rounded-xl object-cover object-top ${ownerPhotoVisible ? "is-visible" : ""}`}
           />
           <div>
             <p className="eyebrow">The owner</p>
