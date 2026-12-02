@@ -191,7 +191,7 @@
 .dogmark-mask {
   mask-type: alpha;
   --dog-pen: 1;
-  animation: dog-pen 2s cubic-bezier(0.08, 0.72, 0.3, 1) both;
+  animation: dog-pen 2s linear both;
 }
 .dogmark-draw {
   fill: none;
@@ -205,6 +205,11 @@
 @keyframes dog-pen {
   from {
     --dog-pen: 0;
+    animation-timing-function: cubic-bezier(0.08, 0.5, 0.85, 0.85);
+  }
+  65% {
+    --dog-pen: var(--dog-tongue-start);
+    animation-timing-function: cubic-bezier(0.08, 0.75, 0.3, 1);
   }
   to {
     --dog-pen: 1;

@@ -25,6 +25,7 @@ const penTimeline = penStrokes.map((s, i) => ({
   start: penStrokes.slice(0, i).reduce((sum, p) => sum + p.length, 0) / penTotal,
   span: s.length / penTotal,
 }));
+const tongueStart = penTimeline.at(-1)?.start ?? 1;
 
 /** Dog Nerds mark: dog face wearing taped nerd glasses. Inherits text color.
  *  `draw` reveals the full-width mark as one continuous pen stroke, with no fill fade. */
@@ -35,7 +36,7 @@ export function DogMark({ draw = false, ...props }: SVGProps<SVGSVGElement> & { 
       <g transform="translate(0.000000,800.000000) scale(0.100000,-0.100000)">
         {draw && (
           <defs>
-            <mask id={maskId} className="dogmark-mask" maskUnits="userSpaceOnUse" x="0" y="0" width="8000" height="8000">
+            <mask id={maskId} className="dogmark-mask" style={{ "--dog-tongue-start": tongueStart } as CSSProperties} maskUnits="userSpaceOnUse" x="0" y="0" width="8000" height="8000">
               {penTimeline.map((s) => (
                 <path
                   key={s.start}

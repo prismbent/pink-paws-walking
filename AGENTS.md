@@ -39,4 +39,4 @@ use the editor.
 - Every route declares its required sitemap decision; the runtime sitemap derives static URLs from the router and dynamic URLs from the public service collection, with no fabricated lastmod dates.
 - Use `vite.netlify.config.ts` for independent Netlify builds with Nitro's Netlify SSR adapter and explicit public-page prerendering; the editor config stays separate so preview infrastructure cannot leak into deployment.
 - Keep home portrait positioning and the booking stack's proportional spacing in the home-prefixed CSS rules so the portrait can cross section boundaries without affecting other pages.
-- Animated DogMark instances reveal the unchanged filled silhouette through a mask of sequential wide pen strokes driven by one eased progress variable, so the mark draws as a single line at full thickness with no fill fade.
+- Animated DogMark instances reveal the unchanged silhouette through sequential wide masked strokes driven by one progress variable; anchor the finishing ease to the tongue stroke's computed start so its slowdown stays aligned with the drawing.
