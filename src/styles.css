@@ -290,7 +290,7 @@
 .home-wordmark { font-size: 112px; line-height: .86; letter-spacing: 0; }
 .home-dogmark { width: 88px; height: 88px; }
 .home-intro { margin-top: 12px; }
-.home-values { margin-top: 24px; font-size: 16px; line-height: 1.4; letter-spacing: 0; font-weight: 800; }
+.home-values { margin-top: 24px; font-size: 14px; line-height: 1.4; letter-spacing: 0; font-weight: 800; }
 .home-booking { margin-top: 76px; }
 .home-offer { margin-top: 34px; }
 .home-scout { height: 350px; right: 16px; bottom: -76px; }
@@ -300,7 +300,7 @@
   .home-dogmark { width: 72px; height: 72px; }
   .home-scout { height: 290px; right: 8px; bottom: -64px; }
   .home-intro > p:first-child { font-size: 14px; }
-  .home-values { font-size: 13px; }
+  .home-values { font-size: 12px; }
 }
 @media (min-width: 480px) and (max-width: 767px) {
   .home-wordmark { font-size: 144px; }
@@ -320,7 +320,7 @@
   .home-wordmark { font-size: 160px; }
   .home-dogmark { width: 120px; height: 120px; }
   .home-intro { margin-top: 14px; }
-  .home-values { font-size: 20px; }
+  .home-values { font-size: 18px; }
   .home-scout { height: 600px; right: 16px; bottom: -96px; }
   .home-services { padding-top: 160px; }
 }

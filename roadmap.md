@@ -31,3 +31,4 @@
 - [x] Raise Scout on shorter phones and strengthen the values line
 - [x] Lower Book now and the first-service offer while keeping them on the first screen
 - [x] Bring the tagline closer to Dog Nerds and enlarge the separate values line
+- [x] Slightly reduce the values line while preserving its bold weight and spacing
