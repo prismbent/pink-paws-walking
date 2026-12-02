@@ -1,5 +1,5 @@
 import { createFileRoute, Link, notFound } from "@tanstack/react-router";
-import { ArrowLeft, Check, Dog, UsersRound, Mountain, House, Moon, type LucideIcon } from "lucide-react";
+import { ArrowLeft, Check, Dog, Mountain, House, Moon, type LucideIcon } from "lucide-react";
 import { Button } from "@/components/ui/button";
 import { CtaBand } from "@/components/site/cta-band";
 import { OfferBadge } from "@/components/site/offer-badge";
@@ -12,11 +12,23 @@ import { PageError } from "@/components/site/page-error";
 
 const serviceIcons: Record<string, LucideIcon> = {
   "individual-walks": Dog,
-  "pack-walks": UsersRound,
   hiking: Mountain,
   "pet-visits": House,
   "overnight-sitting": Moon,
 };
+
+function ServiceTitleIcon({ slug }: { slug: string }) {
+  if (slug === "pack-walks") {
+    return (
+      <span aria-hidden="true" className="relative mt-3 block size-10 shrink-0 text-primary-deep md:mt-5 md:size-12">
+        <Dog strokeWidth={1.5} className="absolute right-0 top-0 size-6 md:size-7" />
+        <Dog strokeWidth={1.5} className="absolute bottom-0 left-0 size-7 md:size-8" />
+      </span>
+    );
+  }
+  const ServiceIcon = serviceIcons[slug] ?? Dog;
+  return <ServiceIcon aria-hidden="true" strokeWidth={1.5} className="mt-3 size-8 shrink-0 text-primary-deep md:mt-5 md:size-10" />;
+}
 
 export const Route = createFileRoute("/services_/$slug")({
   staticData: { sitemap: true },
@@ -49,7 +61,6 @@ function ServiceDetailPage() {
   const { service: s } = Route.useLoaderData();
   const photo = dogs.find((d) => d.name === servicePhotoNames[s.slug]);
   const bookHref = bookHrefFor(s);
-  const ServiceIcon = serviceIcons[s.slug] ?? Dog;
 
   return (
     <>
@@ -60,7 +71,7 @@ function ServiceDetailPage() {
           </Link>
           <div className="mt-6 flex items-start gap-3 md:gap-4">
             <h1 className="wordmark min-w-0 text-6xl md:text-8xl">{s.name}</h1>
-            <ServiceIcon aria-hidden="true" strokeWidth={1.5} className="mt-3 size-8 shrink-0 text-primary-deep md:mt-5 md:size-10" />
+            <ServiceTitleIcon slug={s.slug} />
           </div>
           {s.note && <p className="mt-3 text-sm font-semibold text-primary-deep">{s.note}</p>}
           <p className="mt-6 max-w-xl text-lg text-muted-foreground">{s.description}</p>

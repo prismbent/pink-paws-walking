@@ -43,7 +43,7 @@ function Index() {
 
         <div className="home-intro relative z-20 max-w-sm">
           <p className="text-base font-medium md:text-xl">{business.tagline}</p>
-          <p className="eyebrow home-values text-primary-foreground/60">{business.values.join("  ·  ")}</p>
+          <p className="eyebrow home-values text-primary-foreground">{business.values.join("  ·  ")}</p>
           <div className="home-booking flex flex-wrap gap-3">
             <Button asChild variant="ink" size="xl">
               <a href={business.bookHref}>Book now</a>

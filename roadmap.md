@@ -27,3 +27,6 @@
 - [x] Add a distinct icon beside each service detail title
 - [x] Make the logo animation start drawing faster again
 - [x] Add staggered mosaic-style fades to the About animal gallery, respecting reduced motion
+- [x] Use two dogs for the Pack Walks title icon
+- [x] Raise Scout on shorter phones and strengthen the values line
+- [x] Lower Book now and the first-service offer while keeping them on the first screen
