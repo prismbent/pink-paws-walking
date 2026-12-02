@@ -32,3 +32,4 @@
 - [x] Lower Book now and the first-service offer while keeping them on the first screen
 - [x] Bring the tagline closer to Dog Nerds and enlarge the separate values line
 - [x] Slightly reduce the values line while preserving its bold weight and spacing
+- [x] Keep the logo's brisk start and taper its drawing speed gently at the finish
