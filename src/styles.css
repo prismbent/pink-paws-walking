@@ -191,7 +191,7 @@
 .dogmark-mask {
   mask-type: luminance;
   --dog-pen: 1;
-  animation: dog-pen 2.5s linear both;
+  animation: dog-pen 2.2s linear both;
 }
 .dogmark-draw {
   fill: none;
@@ -212,9 +212,11 @@
     --dog-pen: 0;
     animation-timing-function: cubic-bezier(0.08, 0.5, 0.85, 0.85);
   }
-  52% {
+  /* Keep the first 1.3s unchanged; the tongue takes 0.9s instead of 1.2s.
+   * Its starting slope is 0.75 / 0.9 = 1 / 1.2, preserving its initial speed. */
+  59.090909% {
     --dog-pen: var(--dog-tongue-start);
-    animation-timing-function: cubic-bezier(0.35, 0.35, 0.6, 1);
+    animation-timing-function: cubic-bezier(0.35, 0.2625, 0.65, 0.85);
   }
   to {
     --dog-pen: 1;
