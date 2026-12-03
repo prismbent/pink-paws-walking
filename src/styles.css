@@ -189,17 +189,22 @@
   initial-value: 1;
 }
 .dogmark-mask {
-  mask-type: alpha;
+  mask-type: luminance;
   --dog-pen: 1;
   animation: dog-pen 2.5s linear both;
 }
 .dogmark-draw {
   fill: none;
-  stroke: currentColor;
+  stroke: white;
   stroke-linecap: round;
   stroke-linejoin: round;
   stroke-dasharray: 1px;
   stroke-dashoffset: calc(clamp(0, (var(--pen-start) + var(--pen-span) - var(--dog-pen)) / var(--pen-span), 1) * 1px);
+}
+.dogmark-hold {
+  fill: none;
+  stroke: black;
+  stroke-linejoin: round;
 }
 
 @keyframes dog-pen {
@@ -209,7 +214,7 @@
   }
   52% {
     --dog-pen: var(--dog-tongue-start);
-    animation-timing-function: cubic-bezier(0.08, 0.75, 0.3, 1);
+    animation-timing-function: cubic-bezier(0.35, 0.35, 0.6, 1);
   }
   to {
     --dog-pen: 1;

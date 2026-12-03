@@ -35,3 +35,4 @@
 - [x] Keep the logo's brisk start and add a more pronounced, extended slowdown at the finish
 - [x] Anchor the pronounced logo slowdown to the beginning of the tongue stroke
 - [x] Slow the tongue stroke further without changing the rest of the logo's timing
+- [x] Hold back the tongue outline so the final stroke visibly draws it, with an even taper
