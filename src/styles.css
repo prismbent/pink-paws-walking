@@ -213,10 +213,11 @@
     animation-timing-function: cubic-bezier(0.08, 0.5, 0.85, 0.85);
   }
   /* Keep the first 1.3s unchanged; the tongue takes 0.9s instead of 1.2s.
-   * Its starting slope is 0.75 / 0.9 = 1 / 1.2, preserving its initial speed. */
+   * Both tongue curves start at slope 0.75; closer control points steepen
+   * acceleration without changing the initial speed or duration. */
   59.090909% {
     --dog-pen: var(--dog-tongue-start);
-    animation-timing-function: cubic-bezier(0.35, 0.2625, 0.65, 0.85);
+    animation-timing-function: cubic-bezier(0.12, 0.09, 0.3, 0.7);
   }
   to {
     --dog-pen: 1;
