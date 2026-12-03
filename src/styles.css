@@ -182,7 +182,7 @@
   }
 }
 
-/* One pen draws the mark: --dog-pen runs 0 to 1 once, starting briskly and gently tapering to a stop, and each stroke uncovers its own share of it. */
+/* One pen draws the mark: --dog-pen runs 0 to 1 once, starting briskly, with extra time for the tongue's gentle taper, and each stroke uncovers its own share of it. */
 @property --dog-pen {
   syntax: "<number>";
   inherits: true;
@@ -191,7 +191,7 @@
 .dogmark-mask {
   mask-type: alpha;
   --dog-pen: 1;
-  animation: dog-pen 2s linear both;
+  animation: dog-pen 2.5s linear both;
 }
 .dogmark-draw {
   fill: none;
@@ -207,7 +207,7 @@
     --dog-pen: 0;
     animation-timing-function: cubic-bezier(0.08, 0.5, 0.85, 0.85);
   }
-  65% {
+  52% {
     --dog-pen: var(--dog-tongue-start);
     animation-timing-function: cubic-bezier(0.08, 0.75, 0.3, 1);
   }
