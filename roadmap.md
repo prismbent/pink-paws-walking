@@ -38,3 +38,4 @@
 - [x] Hold back the tongue outline so the final stroke visibly draws it, with an even taper
 - [x] Speed up the tongue's finish while preserving its initial drawing speed
 - [x] Steepen the tongue's acceleration curve without changing its initial speed
+- [x] Shape tongue speed into a bell curve with sharper acceleration and a longer, gentler tapered slowdown
