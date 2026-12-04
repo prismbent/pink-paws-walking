@@ -39,3 +39,4 @@
 - [x] Speed up the tongue's finish while preserving its initial drawing speed
 - [x] Steepen the tongue's acceleration curve without changing its initial speed
 - [x] Shape tongue speed into a bell curve with sharper acceleration and a longer, gentler tapered slowdown
+- [x] Deepen the tongue's deceleration curve while preserving its initial speed and duration

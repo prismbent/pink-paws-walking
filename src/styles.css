@@ -217,7 +217,7 @@
    * then spend most of the stroke gently slowing to a zero-speed finish. */
   59.090909% {
     --dog-pen: var(--dog-tongue-start);
-    animation-timing-function: cubic-bezier(0.12, 0.09, 0.3, 1);
+    animation-timing-function: cubic-bezier(0.12, 0.09, 0.18, 1);
   }
   to {
     --dog-pen: 1;
