@@ -40,3 +40,7 @@
 - [x] Steepen the tongue's acceleration curve without changing its initial speed
 - [x] Shape tongue speed into a bell curve with sharper acceleration and a longer, gentler tapered slowdown
 - [x] Deepen the tongue's deceleration curve while preserving its initial speed and duration
+- [x] Audit current files and all 93 Git commits for leaked credentials and sensitive files
+- [x] Patch vulnerable production dependencies and verify all tests
+- [ ] Review deep code security scan results — scan running
+- [ ] Add .env exclusions to .gitignore — owner must edit this platform-managed file
